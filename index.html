@@ -2,14 +2,14 @@
 <html lang="vi">
 <head>
 <meta charset="utf-8">
-<title>Bé thử tiếng Anh</title>
-<meta name="claude:search" content="A basic English learning game for children around six, with Vietnamese instructions. The home page is an illustrated adventure map: five animals along a winding path, each one a stage of eight questions. The child listens and taps pictures, finds first letters, reads short words, spells with letter tiles, and hears and reads short sentences, earning up to three stars a stage. Bright picture-book look, kids phonics and vocabulary quiz.">
+<title>Bé học tiếng Anh</title>
+<meta name="claude:search" content="A basic English learning game for young children, from about four, with spoken Vietnamese guidance. The home page is an illustrated map of sixteen picture topics such as farm animals, fruit, colours, family and vehicles; each lesson is hearing five words, tapping the right picture, then a matching-pairs game, with no reading. A second map teaches children who know letters to read: first letters, blending, spelling tiles and short sentences. Bright picture-book look, kids vocabulary and phonics game.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <meta name="theme-color" content="#ffcb2e">
-<meta name="description" content="Trò chơi tiếng Anh miễn phí cho bé khoảng 6 tuổi: nghe, ghép âm, đọc từ, xếp chữ.">
+<meta name="description" content="Trò chơi tiếng Anh miễn phí cho bé từ 4 tuổi: 16 chủ đề học qua tranh và giọng đọc, thêm phần tập đọc cho bé biết chữ.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Andika:wght@400;700&family=Baloo+2:wght@600;800&display=swap">
 <style>
 :root{color-scheme:light;--sun:#ffcb2e;--ink:#2a1840;--red:#d9331f;--leaf:#1f7a3f;--hill:#56b04c;--card:#fff;--soft:#fff3c9}
@@ -67,6 +67,53 @@ svg{display:block}
 .note{padding:4px 20px 18px;font-size:14px;text-align:center}
 @media(min-width:760px){#map{height:max(620px,calc(100vh - 110px))}.stop .disc{width:128px;height:128px}.stop .disc>svg{width:106px;height:106px}}
 
+/* topic lesson: pictures and sound only */
+#play{min-height:100%;width:min(100%,860px);margin:auto;padding:14px 16px 24px;display:flex;flex-direction:column;gap:14px}
+#beads{flex:1;display:flex;justify-content:center;gap:12px}
+#beads i{width:54px;height:54px;border-radius:50%;background:var(--soft);display:grid;place-items:center;opacity:.55}
+#beads i.on{opacity:1;background:#fff;box-shadow:0 0 0 5px var(--red)}
+#beads i.done{opacity:1;background:#fff}
+#beads svg{width:36px;height:36px}
+#pane{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px}
+#pane .big{background:var(--card);border-radius:44px;width:min(100%,460px,calc(100vh - 330px));min-width:240px;aspect-ratio:1;display:grid;place-items:center;align-content:center;padding:16px;box-shadow:0 8px 0 #d79d00}
+#pane .big svg{width:72%;height:auto}
+#pane .big b{font:700 34px/1.2 Andika,sans-serif;margin-top:8px}
+#pane .big small{font:400 17px/1.3 Andika,sans-serif}
+#pane .big.say svg,#pane .card.say svg{animation:wiggle .5s 2}
+@keyframes wiggle{25%{transform:rotate(-7deg)}75%{transform:rotate(7deg)}}
+.arrow{background:var(--red);color:#fff;border-radius:50%;width:92px;height:92px;padding:0;display:grid;place-items:center;box-shadow:0 6px 0 #9c1f10}
+.arrow.ready{animation:bob .7s ease-in-out infinite alternate}
+.ears{background:var(--ink);color:#fff;border-radius:50%;width:92px;height:92px;padding:0;display:grid;place-items:center}
+.cards{display:grid;gap:16px;width:min(100%,560px);grid-template-columns:repeat(2,minmax(0,1fr))}
+.cards.three{grid-template-columns:repeat(3,minmax(0,1fr));width:min(100%,760px)}
+.card{background:var(--card);border-radius:30px;padding:10px;aspect-ratio:1/1.1;display:grid;place-items:center;border:7px solid var(--card);box-shadow:0 6px 0 #d79d00}
+.card svg{width:84%;height:auto}
+.card.ok{border-color:var(--leaf);background:#dff5dc}
+.card.away{opacity:.25}
+.pairs{grid-template-columns:repeat(3,minmax(0,1fr));width:min(100%,560px,calc(100vh - 200px))}
+.card.back{background:#58c4f6;border-color:#fff}
+.card.back svg{width:56%}
+@media(max-width:600px){.cards.three{grid-template-columns:repeat(2,minmax(0,1fr));width:min(100%,calc((100vh - 290px)*.8))}.cards.three .card:last-child{grid-column:1/-1;width:calc(50% - 8px);margin:auto}.cards:not(.three):not(.pairs){width:min(100%,calc((100vh - 290px)*1.4))}}
+#win{display:grid;justify-items:center;gap:20px;text-align:center}
+#win .row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+#win .row svg{width:clamp(48px,14vw,80px);height:auto}
+#win .cup{width:min(56vw,230px);height:auto;animation:bob .6s ease-in-out infinite alternate}
+.pop{position:fixed;bottom:-90px;width:64px;pointer-events:none;animation:rise 4s linear both;z-index:4}
+.pop svg{width:100%;height:auto}
+@keyframes rise{to{transform:translateY(calc(-100vh - 180px))}}
+
+/* the two maps */
+#start[data-map=road] .topics,#start[data-map=topics] .stage{display:none}
+.stop.topic{width:33%;max-width:190px}
+.stop.topic .disc{width:92px;height:92px}
+.stop.topic .disc>svg{width:70px;height:70px;margin-top:-12px}
+.stop.topic .tag{font-size:16px;padding:2px 10px;margin-top:-12px}
+.stop.topic .st svg{width:20px;height:20px}
+.doors{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;padding:14px 16px 6px}
+.doors button{background:var(--soft);font-size:19px;min-height:60px;display:flex;align-items:center;gap:10px;box-shadow:0 5px 0 #2f7d31}
+.doors svg{width:40px;height:40px}
+@media(min-width:760px){.stop.topic{width:16%}.stop.topic .disc{width:104px;height:104px}.stop.topic .disc>svg{width:80px;height:80px}}
+
 /* quiz */
 #quiz{min-height:100%;width:min(100%,860px);margin:auto;padding:14px 16px 20px;display:flex;flex-direction:column;gap:14px}
 .top{display:flex;align-items:center;gap:12px}
@@ -82,6 +129,7 @@ svg{display:block}
 #coach{width:64px;flex:none}
 #coach svg{width:100%;height:auto}
 .point{position:absolute;left:62%;top:52%;width:70px;height:70px;pointer-events:none;animation:nudge .8s ease-in-out infinite alternate;z-index:3}
+[data-s] .point,[data-t] .point{left:72%;top:8%}
 @keyframes nudge{to{transform:translateY(-14px)}}
 .track{flex:1;height:16px;border-radius:9px;background:var(--soft);position:relative;margin:26px 26px 6px 22px}
 .track i{position:absolute;inset:0 auto 0 0;border-radius:9px;background:var(--red);transition:width .4s}
@@ -133,6 +181,8 @@ svg{display:block}
 #parent main{padding:24px 16px 32px;display:grid;gap:30px}
 #parent h3{font:800 24px/1.2 "Baloo 2",sans-serif;margin:0 0 8px}
 #parent .bar{grid-template-columns:minmax(0,11em) minmax(0,1fr) 5.5em}
+#bank h4{font:800 19px/1.2 "Baloo 2",sans-serif;margin:18px 0 8px}
+.words button svg.got{width:22px;height:22px;margin-left:auto}
 .words{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,150px),1fr));gap:10px}
 .words button{display:flex;align-items:center;gap:10px;text-align:left;background:var(--soft);padding:8px 10px;min-height:60px;font:400 15px/1.3 Andika,sans-serif;border-radius:16px}
 .words svg{width:40px;height:40px;flex:none}
@@ -166,24 +216,29 @@ svg{display:block}
 </head>
 <body>
 
-<section id="start">
+<section id="start" data-map="topics">
   <div id="map">
     <svg class="land" id="land" aria-hidden="true"></svg>
-    <div class="sign"><h1>Bé thử tiếng Anh</h1><p id="total"></p></div>
+    <div class="sign"><h1>Bé học tiếng Anh</h1><p id="total"></p></div>
     <div id="decor"></div>
     <ol id="stops"></ol>
   </div>
-  <button id="adult" class="adult">Góc ba mẹ</button>
+  <div class="doors"><button id="swap"></button><button id="adult">Góc ba mẹ</button></div>
   <p class="note">Tranh: Fluent Emoji của Microsoft. Giọng đọc máy; giọng Việt dựng từ bộ VAIS-1000 (<a href="https://creativecommons.org/licenses/by/4.0/" style="color:inherit">CC BY 4.0</a>).</p>
+</section>
+
+<section id="play" hidden>
+  <div class="top"><button id="stop" aria-label="Về bản đồ"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11 12 4l9 7M6 10v10h12V10"/></svg></button><div id="beads" aria-hidden="true"></div></div>
+  <div id="pane"></div>
 </section>
 
 <section id="parent" hidden>
   <header><div><button id="leave" aria-label="Về bản đồ"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11 12 4l9 7M6 10v10h12V10"/></svg></button><h2>Góc ba mẹ</h2></div></header>
   <main>
-    <div><h3>Điểm cao nhất từng chặng</h3><div id="scores"></div><p class="fine">Đúng 6 trong 8 câu để mở chặng sau.</p>
+    <div><h3>Tập đọc: điểm cao nhất từng chặng</h3><div id="scores"></div><p class="fine">Đúng 6 trong 8 câu để mở chặng sau.</p>
       <label class="free" style="justify-content:flex-start;padding-inline:0"><input type="checkbox" id="free">Mở sẵn mọi chặng</label></div>
     <div><h3>Bé hay sai</h3><p id="none"></p><div id="weak" class="words"></div><div class="row"><button id="drill" class="go">Luyện các từ này</button></div></div>
-    <div><h3 id="count"></h3><p>Chạm vào từ để nghe.</p><div id="bank" class="words" style="margin-top:10px"></div></div>
+    <div><h3 id="count"></h3><p>Chạm vào từ để nghe. Dấu sao là từ bé đã chọn đúng khi nghe.</p><div id="bank"></div></div>
     <div><h3>Điểm của bé</h3><p>Điểm chỉ lưu trên máy này, không gửi đi đâu. Đổi máy hoặc xóa dữ liệu trình duyệt thì mất điểm.</p>
       <div class="row"><button id="wipe" class="alt">Xóa điểm, chơi lại từ đầu</button><button id="sure" class="go" hidden>Xóa thật</button><button id="nope" class="alt" hidden>Giữ lại</button></div></div>
   </main>
@@ -224,7 +279,6 @@ svg{display:block}
 
 <script src="pics.js"></script>
 <script src="words.js"></script>
-<script src="audio.js"></script>
 <script>
 {
 const $ = id => document.getElementById(id);
@@ -235,7 +289,14 @@ const pic = (k, cls = 'one') => `<svg class="${cls}" viewBox="0 0 32 32" aria-hi
 
 /* ---------- drawings the icon set does not have ---------- */
 const COLORS = { red: ['#e02d22', 'đỏ'], blue: ['#2467d6', 'xanh dương'], green: ['#2f9e44', 'xanh lá'], yellow: ['#ffd21f', 'vàng'], orange: ['#ff8a1c', 'cam'], pink: ['#ff86bd', 'hồng'] };
-const balloon = c => `<svg class="one" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 22q-3 4 0 9" fill="none" stroke="#6b5a78" stroke-width=".9"/><path d="m16 20.5-2.2 3h4.4Z" fill="${COLORS[c][0]}"/><ellipse cx="16" cy="11.5" rx="8.6" ry="10" fill="${COLORS[c][0]}" stroke="#2a1840" stroke-opacity=".25" stroke-width=".5"/><ellipse cx="12.6" cy="7.5" rx="1.8" ry="3" fill="#fff" opacity=".6" transform="rotate(25 12.6 7.5)"/></svg>`;
+const balloon = c => `<svg class="one" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 22q-3 4 0 9" fill="none" stroke="#6b5a78" stroke-width=".9"/><path d="m16 20.5-2.2 3h4.4Z" fill="${COLORS[c][0]}" stroke="#2a1840" stroke-opacity=".25" stroke-width=".5"/><ellipse cx="16" cy="11.5" rx="8.6" ry="10" fill="${COLORS[c][0]}" stroke="#2a1840" stroke-opacity=".25" stroke-width=".5"/><ellipse cx="12.6" cy="7.5" rx="1.8" ry="3" fill="#fff" opacity=".6" transform="rotate(25 12.6 7.5)"/></svg>`;
+for (const [k, c] of [['purple', '#8e44d6'], ['black', '#2b2b33'], ['white', '#ffffff']]) COLORS[k] = [c, { purple: 'tím', black: 'đen', white: 'trắng' }[k]];
+for (const c in COLORS) PICS[c] = balloon(c).replace(/^<svg[^>]*>|<\/svg>$/g, '');
+['one', 'two', 'three', 'four', 'five', 'six'].forEach((k, i) => { // ducks to count, up to three in a row
+  const n = i + 1, rows = n > 3 ? [Math.ceil(n / 2), Math.floor(n / 2)] : [n], z = n === 1 ? 26 : n === 2 ? 15 : 10.4;
+  PICS[k] = rows.map((m, y) => Array.from({ length: m }, (_, x) => `<g transform="translate(${16 - m * z / 2 + x * z} ${16 - rows.length * z / 2 + y * z}) scale(${z / 32})">${PICS.duck}</g>`).join('')).join('');
+});
+PICS.cup = '<path d="M21 12h3a4 4 0 0 1 0 10h-3" fill="none" stroke="#1f6fc4" stroke-width="2.6"/><path d="M5 8h17v14a5 5 0 0 1-5 5h-7a5 5 0 0 1-5-5Z" fill="#3b9bf0"/><path d="M5 8h5v18.9a5 5 0 0 1-5-4.9Z" fill="#6db9fa"/><ellipse cx="13.5" cy="8" rx="8.5" ry="2.4" fill="#d8ecff"/>';
 const sized = (k, z) => `<svg class="one" viewBox="0 0 32 32" aria-hidden="true"><g transform="${z === 'big' ? '' : 'translate(10.5 18) scale(.36)'}">${PICS[k]}</g></svg>`;
 const boxed = (k, where) => {
   const back = '<path d="M9 25 13 20h20l4 5Z" fill="#8a5526"/>';
@@ -251,11 +312,10 @@ const byCat = c => Object.keys(WORDS).filter(k => WORDS[k].cat === c);
 const cap = s => s[0].toUpperCase() + s.slice(1);
 const build = (q, right, wrong) => { const o = mix([right, ...wrong]); return { ...q, opts: o, ans: o.indexOf(right) }; };
 const listenQ = k => {
-  const c = WORDS[k].cat;
-  return build({ re: ['listen', k], skill: 'Nghe từ', clip: 'q-' + k, after: 'a-' + k, en: cap(WORDS[k].say), vi: WORDS[k].vi, icon: pic(k) },
-    { html: pic(k), name: WORDS[k].vi }, pick(byCat(c).filter(x => x !== k), 3).map(x => ({ html: pic(x), name: WORDS[x].vi })));
+  const c = WORDS[k].cat, o = []; for (const x of mix(byCat(c)).concat(mix(Object.keys(WORDS).filter(x => WORDS[x].cat !== c && WORDS[x].cat !== 'more')))) if (x !== k && o.length < 3 && ![k, ...o].some(y => clash(x, y))) o.push(x);
+  return build({ re: ['listen', k], skill: 'Nghe từ', clip: ask(k), after: 'a-' + k, en: cap(WORDS[k].say), vi: WORDS[k].vi, icon: pic(k) },
+    { html: pic(k), name: WORDS[k].vi }, o.map(x => ({ html: pic(x), name: WORDS[x].vi })));
 };
-const word = c => used => { const k = pick(byCat(c).filter(x => !used.has(x)), 1)[0]; used.add(k); return listenQ(k); };
 const color = () => {
   const [k, ...o] = pick(Object.keys(COLORS), 4);
   return build({ skill: 'Nghe màu và số', clip: 'c-' + k, en: `A ${k} balloon`.replace('A orange', 'An orange'), vi: 'bóng bay màu ' + COLORS[k][1], icon: balloon(k) },
@@ -289,7 +349,7 @@ const where = () => {
 };
 const PAIRS = [['cat', 'dog'], ['duck', 'frog'], ['apple', 'banana'], ['egg', 'bread'], ['book', 'pencil'], ['car', 'bus'], ['bird', 'fish'], ['ball', 'bag']];
 const pair = () => {
-  const [a, b] = pick(PAIRS, 1)[0], pool = pick(byCat(WORDS[a].cat).filter(x => x !== a && x !== b), 2);
+  const [a, b] = pick(PAIRS, 1)[0], pool = pick(byCat(WORDS[a].cat).filter(x => x !== a && x !== b && !clash(x, a) && !clash(x, b)), 2);
   const card = (x, y) => ({ html: pic(x, 'pair') + pic(y, 'pair'), name: `${WORDS[x].vi} và ${WORDS[y].vi}` });
   return build({ skill: 'Nghe câu', clip: `d-${a}-${b}`, en: `${cap(WORDS[a].say)} and ${WORDS[b].say}`, vi: card(a, b).name, icon: pic(a) },
     card(a, b), [card(a, pool[0]), card(pool[1], b), card(pool[0], pool[1])]);
@@ -304,7 +364,8 @@ const letterQ = l => build({ re: ['letter', l], skill: 'Chữ cái đầu', text
   { html: l, name: 'chữ ' + l }, others(l, 2).map(x => ({ html: x, name: 'chữ ' + x })));
 const BLEND = ['cat', 'dog', 'bus', 'bed', 'bag', 'hat', 'bat', 'cap', 'map', 'van', 'pan', 'hen', 'pen', 'leg', 'web', 'pig', 'bin', 'bug', 'nut', 'cup'];
 const READ = [...BLEND, ...'fish bird frog duck lion milk rice cake egg book ball car bike chair house eye ear nose hand foot mouth bread'.split(' ')];
-const MIXED = [['hat', 'cap'], ['bus', 'van'], ['bin', 'cup'], ['hen', 'bird'], ['hen', 'duck'], ['car', 'van'], ['foot', 'leg'], ['pan', 'egg'], ['bat', 'bird']]; // pictures a child could mistake
+const MIXED = [['hat', 'cap'], ['bus', 'van'], ['bin', 'cup'], ['hen', 'bird'], ['hen', 'duck'], ['car', 'van'], ['foot', 'leg'], ['pan', 'egg'], ['bat', 'bird'],
+  ['mom', 'girl'], ['mom', 'grandma'], ['dad', 'boy'], ['dad', 'grandpa'], ['boy', 'baby'], ['girl', 'baby'], ['shirt', 'coat'], ['shirt', 'dress'], ['whale', 'dolphin'], ['whale', 'fish'], ['shark', 'fish'], ['shark', 'dolphin'], ['shark', 'whale'], ['dolphin', 'fish'], ['cow', 'goat'], ['sheep', 'goat'], ['taxi', 'car'], ['truck', 'van'], ['rain', 'cloud'], ['rain', 'snow'], ['pen', 'pencil'], ['pencil', 'crayon'], ['pen', 'crayon'], ['foot', 'leg'], ['arm', 'leg'], ['arm', 'hand'], ['sad', 'angry'], ['duck', 'bird'], ['mango', 'lemon'], ['pizza', 'cheese'], ['mouth', 'tooth'], ['plane', 'helicopter'], ['house', 'door'], ['house', 'window'], ['happy', 'dance'], ['lion', 'bear'], ['five', 'six'], ['car', 'truck'], ['bus', 'taxi']]; // pictures a child could mistake
 const clash = (a, b) => MIXED.some(p => p.includes(a) && p.includes(b));
 /* wrong pictures share letters with the word, so guessing from the first letter is not enough */
 const near = (k, pool, n) => {
@@ -332,11 +393,9 @@ const SENT = {
   count: () => { let q; do q = count(); while (part(q, 2) > 5); return line(() => q, () => `s-${part(q, 1)}-${part(q, 2)}`, () => `I see ${low(q.en)}.`)(); },
   pair: line(pair, q => q.clip, q => q.en + '.')
 };
-const LISTEN = [word('animal'), word('food'), color, word('thing'), count, word('body'), word('animal'), word('thing')];
 const WHOLE = READ.filter(k => !BLEND.includes(k));
 /* one path; listening and reading meet in the same stages. Ids are saved on the device, so keep them. */
 const STAGES = {
-  n1: { name: 'Nghe từ', who: 'elephant', color: '#ff8a3d', make: () => { const used = new Set(); return LISTEN.map(f => f(used)); } },
   r1: { name: 'Chữ cái đầu', who: 'monkey', color: '#ffd21f', make: () => mix([...pick([...FIRST6], 4), ...pick(LETTERS.filter(x => !FIRST6.includes(x)), 4)]).map(letterQ) },
   r2: { name: 'Ghép và đọc từ', who: 'frog', color: '#ff86bd', make: () => [...pick(BLEND, 4).map(blendQ), ...pick(WHOLE, 4).map(readQ)] },
   r4: { name: 'Xếp chữ', who: 'key-l', color: '#5cc8ff', make: () => pick(BLEND, 8).map(spellQ) },
@@ -347,33 +406,43 @@ const STAGES = {
 };
 const AGAIN = { listen: listenQ, letter: letterQ, blend: blendQ, read: readQ, spell: spellQ };
 const RK = 'be-tap-doc', PASS = 6;
-let memo = { best: {}, free: false, seen: {}, weak: {} };
-try { const m = JSON.parse(localStorage.getItem(RK)); if (m && typeof m.best === 'object' && m.best) memo = { best: m.best, free: !!m.free, seen: m.seen || {}, weak: m.weak || {} }; } catch {}
+let memo = { best: {}, free: false, seen: {}, weak: {}, know: {}, map: 'topics' };
+try { const m = JSON.parse(localStorage.getItem(RK)); if (m && typeof m.best === 'object' && m.best) memo = { best: m.best, free: !!m.free, seen: m.seen || {}, weak: m.weak || {}, know: m.know || {}, map: m.map === 'road' ? 'road' : 'topics' }; } catch {}
 const keep = () => { try { localStorage.setItem(RK, JSON.stringify(memo)); } catch {} };
 const ids = Object.keys(STAGES), best = id => +memo.best[id] || 0;
 const isOpen = id => { const i = ids.indexOf(id); return memo.free || !i || best(id) > 0 || best(ids[i - 1]) >= PASS; };
 const stars = id => Math.max(0, Math.min(3, best(id) - PASS + 1)); // 6, 7, 8 right = 1, 2, 3 stars
-/* places on the map: x in %, y in px on a phone and in % on a wide screen */
+/* the topic map: a road that winds left to right, then back */
+const topicSpots = (wide, w) => {
+  const cols = wide ? 6 : 3, gap = wide ? 172 : 152, y0 = wide ? 300 : 240, all = Object.keys(TOPICS);
+  const stops = all.map((_, i) => { const row = Math.floor(i / cols), c = i % cols; return [(row % 2 ? cols - 1 - c : c) * 100 / cols + 50 / cols, y0 + row * gap + (c % 2 ? 26 : 0)]; });
+  const rows = Math.ceil(all.length / cols), last = stops.at(-1), end = (rows - 1) % 2 ? -1 : 1;
+  return { rows, height: y0 + rows * gap - 20, stops, goal: [last[0] + end * 100 / cols, last[1]] };
+};
+/* places on the reading map: x in %, y in px on a phone and in % on a wide screen */
 const SPOTS = {
-  tall: { stops: [[28, 232], [71, 372], [29, 518], [70, 664], [30, 810]], goal: [72, 916],
-    decor: [['sun', 88, 172, 76], ['cloud', 60, 178, 74, 1], ['cloud', 8, 128, 80, 1], ['oak', 92, 262, 84], ['tulip', 62, 268, 34], ['pine', 9, 372, 78], ['sunflower', 33, 392, 42], ['oak', 94, 520, 78], ['tulip', 54, 566, 34], ['mushroom', 10, 640, 42], ['pine', 7, 706, 74], ['tulip', 92, 786, 36], ['oak', 9, 944, 80], ['sunflower', 45, 936, 42]],
-    pets: [['butterfly', 54, 296, 46], ['rabbit', 66, 508, 62], ['tiger', 34, 664, 62], ['duck', 66, 800, 58]] },
-  wide: { stops: [[12, 50], [31, 74], [50, 50], [69, 74], [87, 47]], goal: [92, 82],
-    decor: [['sun', 92, 13, 110], ['cloud', 14, 14, 130, 1], ['cloud', 76, 20, 110, 1], ['oak', 4, 76, 110], ['pine', 22, 42, 90], ['tulip', 20, 90, 44], ['sunflower', 41, 90, 54], ['pine', 59, 42, 96], ['mushroom', 58, 91, 50], ['oak', 78, 44, 104], ['tulip', 80, 92, 44]],
-    pets: [['butterfly', 30, 42, 58], ['rabbit', 41, 70, 76], ['tiger', 59, 66, 78], ['duck', 11, 88, 78]] }
+  tall: { stops: [[28, 262], [71, 430], [29, 600], [70, 770]], goal: [30, 904],
+    decor: [['sunny', 88, 172, 76], ['cloud', 60, 178, 74, 1], ['cloud', 8, 128, 80, 1], ['oak', 92, 262, 84], ['tulip', 62, 268, 34], ['pine', 9, 372, 78], ['sunflower', 33, 392, 42], ['oak', 94, 520, 78], ['tulip', 54, 566, 34], ['mushroom', 10, 640, 42], ['pine', 7, 706, 74], ['tulip', 92, 900, 36], ['sunflower', 60, 936, 42]],
+    pets: [['butterfly', 54, 296, 46], ['rabbit', 22, 474, 62], ['tiger', 74, 630, 62], ['duck', 77, 930, 58]] },
+  wide: { stops: [[14, 50], [36, 74], [58, 50], [78, 74]], goal: [92, 48],
+    decor: [['sunny', 92, 13, 110], ['cloud', 14, 14, 130, 1], ['cloud', 76, 20, 110, 1], ['oak', 4, 76, 110], ['pine', 22, 42, 90], ['tulip', 20, 90, 44], ['sunflower', 41, 90, 54], ['pine', 59, 42, 96], ['mushroom', 58, 91, 50], ['oak', 78, 44, 104], ['tulip', 80, 92, 44]],
+    pets: [['butterfly', 30, 42, 58], ['rabbit', 48, 86, 76], ['tiger', 66, 86, 78], ['duck', 11, 88, 78]] }
 };
 const PETS = { butterfly: ['key-b', 'k-b'], rabbit: ['rabbit', 'k-r'], tiger: ['key-t', 'k-t'], duck: ['duck', 'k-d'] };
 const HILLS = ['#a5dc5c', '#8bcf4c', '#74c046', '#5fb243', '#4aa53f'];
 const scenery = () => {
-  const w = $('map').clientWidth, h = $('map').clientHeight; if (!w) return;
-  const wide = innerWidth >= 760, P = SPOTS[wide ? 'wide' : 'tall'], Y = y => wide ? y / 100 * h : y;
+  const w = $('map').clientWidth, wide = innerWidth >= 760, topics = memo.map === 'topics', T = topicSpots(wide, w); if (!w) return;
+  $('map').style.height = topics ? T.height + 'px' : '';
+  const h = $('map').clientHeight, Y = y => wide && !topics ? y / 100 * h : y;
+  const P = topics ? { ...T, pets: [], decor: [['sunny', wide ? 92 : 89, wide ? 90 : 158, wide ? 104 : 66], ['cloud', wide ? 14 : 8, wide ? 80 : 142, wide ? 120 : 74, 1], ['cloud', wide ? 76 : 62, wide ? 130 : 160, wide ? 96 : 58, 1]] } : SPOTS[wide ? 'wide' : 'tall'];
   const at = (x, y, z) => `left:${x}%;top:${Y(y)}px${z ? `;width:${z}px` : ''}`;
-  const top = wide ? h * .34 : 176, step = (h - top) / HILLS.length;
+  const top = topics ? wide ? 200 : 176 : wide ? h * .34 : 176, step = (h - top) / HILLS.length;
   const pts = [...P.stops, P.goal].map(([x, y]) => [x / 100 * w, Y(y) + 26]);
   const road = pts.map(([x, y], i) => {
     if (!i) return `M${x} ${y}`;
     const [a, b] = pts[i - 1], mx = (a + x) / 2, my = (b + y) / 2;
-    return wide ? `C${mx} ${b} ${mx} ${y} ${x} ${y}` : `C${a} ${my + 20} ${x} ${my - 20} ${x} ${y}`;
+    if (topics && Math.abs(x - a) < w * .05) { const out = a > w / 2 ? 1 : -1, r = Math.min(w * .13, 90); return `C${a + out * r} ${b} ${x + out * r} ${y} ${x} ${y}`; }
+    return wide || topics ? `C${mx} ${b} ${mx} ${y} ${x} ${y}` : `C${a} ${my + 20} ${x} ${my - 20} ${x} ${y}`;
   }).join('');
   const line = (c, n, dash = '') => `<path d="${road}" fill="none" stroke="${c}" stroke-width="${n}" stroke-dasharray="${dash}" stroke-linecap="round"/>`;
   $('land').setAttribute('viewBox', `0 0 ${w} ${h}`);
@@ -383,9 +452,17 @@ const scenery = () => {
   }).join('') + line('#c98f3e', 50) + line('#ffe3a1', 38) + line('#fff', 5, '2 20');
   $('decor').innerHTML = P.decor.map(([k, x, y, z, move]) => `<div class="decor ${move ? 'drift' : ''}" style="${at(x, y, z)}" aria-hidden="true">${pic(k, '')}</div>`).join('')
     + P.pets.map(([k, x, y, z]) => `<button class="pet" data-c="${PETS[k][1]}" style="${at(x, y, z)}" aria-label="Nghe từ ${k}">${pic(PETS[k][0], '')}</button>`).join('')
-    + `<div class="goal ${ids.every(id => best(id) >= PASS) ? '' : 'far'}" style="${at(...P.goal)}" aria-hidden="true">${pic('trophy', '')}</div>`;
+    + `<div class="goal ${(topics ? Object.keys(TOPICS).every(t => topicStars(t) === 3) : ids.every(id => best(id) >= PASS)) ? '' : 'far'}" style="${at(...P.goal)}" aria-hidden="true">${pic('trophy', '')}</div>`;
   const now = ids.find(id => isOpen(id) && best(id) < PASS);
-  $('total').textContent = `${ids.reduce((n, id) => n + stars(id), 0)}/${ids.length * 3} ngôi sao`;
+  const total = Object.values(TOPICS).reduce((n, t) => n + t.words.length, 0);
+  $('start').dataset.map = memo.map;
+  $('total').textContent = topics ? `Bé đã biết ${Object.values(TOPICS).flatMap(t => t.words).filter(knows).length}/${total} từ` : `Tập đọc: ${ids.reduce((n, id) => n + stars(id), 0)}/${ids.length * 3} ngôi sao`;
+  $('swap').innerHTML = topics ? `${pic('key-a', '')}Tập đọc, cho bé biết chữ` : `${pic('cow', '')}Học từ qua tranh`;
+  if (topics) {
+    const all = Object.keys(TOPICS), next = all.find(t => !topicStars(t)) || all.find(t => topicStars(t) < 3), tint = ['#ff8a3d', '#ffd21f', '#ff86bd', '#5cc8ff', '#b58cff', '#fff3c9'];
+    $('stops').innerHTML = all.map((t, i) => `<li><button data-t="${t}" class="stop topic ${t === next ? 'now' : ''}" style="${at(...P.stops[i])};--c:${tint[i % 6]}" aria-label="${TOPICS[t].name}, ${topicStars(t)} sao"><span class="disc">${pic(TOPICS[t].icon, '')}</span><span class="tag">${TOPICS[t].name}</span>${t === next ? pic('finger', 'point') : ''}<span class="st">${[0, 1, 2].map(j => pic('star', j < topicStars(t) ? '' : 'off')).join('')}</span></button></li>`).join('');
+    return;
+  }
   $('stops').innerHTML = ids.map((id, i) => {
     const s = STAGES[id], ok = isOpen(id), n = stars(id);
     return `<li><button data-s="${id}" class="stop ${ok ? id === now ? 'now' : '' : 'lock'}" style="${at(...P.stops[i])};--c:${s.color}" ${ok ? '' : 'disabled'} aria-label="Chặng ${i + 1}: ${s.name}, ${ok ? n + ' sao' : 'chưa mở'}"><span class="disc">${pic(s.who, '')}${ok ? '' : pic('lock', 'key')}</span><span class="tag">${s.name}</span>${id === now ? pic('finger', 'point') : ''}<span class="st">${[0, 1, 2].map(j => pic('star', j < n ? '' : 'off')).join('')}</span></button></li>`;
@@ -393,14 +470,19 @@ const scenery = () => {
 };
 
 /* ---------- sound ---------- */
+const heard = new Promise(ok => addEventListener('load', ok)); // audio.js is the last script; by then it has run or failed
+const clipOf = async id => { if (!window.CLIPS) await heard; return window.CLIPS?.[id]; };
 let sound = null, turn = 0;
 const stop = () => { turn++; if (sound) sound.pause(); $('hear').classList.remove('on'); };
 const play = (...ids) => {
   stop(); const mine = turn; let over; const ended = new Promise(ok => over = ok);
-  const go = i => {
+  const go = async i => {
     if (mine !== turn) return;
     if (i >= ids.length) { $('hear').classList.remove('on'); return over(true); }
-    sound = new Audio('data:audio/mpeg;base64,' + CLIPS[ids[i]]);
+    const clip = window.CLIPS ? CLIPS[ids[i]] : await clipOf(ids[i]);
+    if (mine !== turn) return;
+    if (!clip) return go(i + 1);
+    sound = new Audio('data:audio/mpeg;base64,' + clip);
     sound.onended = () => go(i + 1);
     $('hear').classList.add('on');
     sound.play().catch(() => { $('hear').classList.remove('on'); over(false); });
@@ -410,7 +492,7 @@ const play = (...ids) => {
 
 /* ---------- state ---------- */
 let S = { view: 'start' };
-const view = v => { S.view = v; for (const x of ['start', 'parent', 'quiz', 'done']) $(x).hidden = x !== v; scrollTo(0, 0); if (v === 'start') scenery(); };
+const view = v => { S.view = v; for (const x of ['start', 'parent', 'play', 'quiz', 'done']) $(x).hidden = x !== v; scrollTo(0, 0); if (v === 'start') scenery(); };
 const begin = (mode, qs) => {
   S = { mode, qs: qs || STAGES[mode].make(), i: 0, picks: [], fill: [], retry: !!qs };
   view('quiz'); draw(); speak();
@@ -477,7 +559,6 @@ const GUIDE_TEXT = {
 };
 const picCard = k => ({ html: pic(k), name: WORDS[k].vi });
 const example = {
-  n1: () => ({ clip: 'q-cat', opts: ['dog', 'cat', 'fish', 'bird'].map(picCard), ans: 1, en: 'A cat', vi: 'con mèo' }),
   r1: () => ({ text: 1, show: pic('key-d'), clip: 'k-d', opts: ['s', 'd', 'a'].map(l => ({ html: l, name: 'chữ ' + l })), ans: 1, en: 'd – duck', vi: 'chữ d' }),
   r2: () => ({ quiet: 1, tiles: [...'cat'], clip: 'a-cat', opts: ['bus', 'pig', 'cat'].map(picCard), ans: 2, en: 'cat', vi: 'con mèo' }),
   r4: () => ({ quiet: 1, spell: 'cat', bank: [...'tacm'], show: pic('cat'), clip: 'a-cat', opts: [], ans: 1, en: 'cat', vi: 'con mèo' }),
@@ -486,7 +567,6 @@ const example = {
 /* one step: a guide line (g-...), an English clip, or a tap on the element a selector names */
 const opt = i => `#opts button:nth-child(${i})`;
 const SHOW = {
-  n1: ['g-n1-1', 'q-cat', 'g-n1-2', { tap: opt(2), pick: 1 }, 'a-cat', 'g-n1-3', { tap: '#hear', clip: 'q-cat' }],
   r1: ['g-r1-1', 'k-d', 'g-r1-2', { tap: opt(2), pick: 1 }, 'k-d'],
   r2: ['g-r2-1', { tap: '#tiles button:nth-child(1)', clip: 'k-c' }, { tap: '#tiles button:nth-child(2)', clip: 'k-a' }, { tap: '#tiles button:nth-child(3)', clip: 'k-t' }, 'g-r2-2', { tap: opt(3), pick: 2 }, 'a-cat', 'g-r2-3'],
   r4: ['g-r4-1', { tap: opt(3), put: 2 }, { tap: opt(2), put: 1 }, 'g-r4-2', { tap: opt(1), put: 0 }, 'a-cat'],
@@ -524,6 +604,89 @@ const guide = async (mode, then) => {
 };
 const leaveGuide = () => { const { mode, after } = S; memo.seen[mode] = 1; keep(); endGuide(); stop(); if (after) { S = after; view('quiz'); draw(); speak(); } else begin(mode); };
 
+/* ---------- topic lessons: no letters, no wrong marks; a wrong tap names that picture and the child tries again ---------- */
+const ROUND = 5, dots = { play: 0 };
+const knows = k => Math.min(+memo.know[k] || 0, 1);
+const topicStars = t => { const w = TOPICS[t].words, n = w.filter(knows).length; return n === w.length ? 3 : n * 2 >= w.length ? 2 : n ? 1 : 0; };
+const ask = k => WORDS[k].cat === 'color' ? 'c-' + k : 'q-' + k;
+const label = k => WORDS[k].en || k;
+const lesson = t => {
+  endGuide(); stop();
+  /* words met least often come first, so repeating a topic brings the rest */
+  const w = mix(TOPICS[t].words).sort((a, b) => (+memo.know[a] || 0) - (+memo.know[b] || 0)).slice(0, ROUND);
+  S = { view: 'play', topic: t, words: w, part: 0, i: 0, run: ++dots.play };
+  view('play'); meet('g-t1');
+};
+const beads = () => { $('beads').innerHTML = ['eye', 'ear', 'teddy'].map((k, i) => `<i class="${i === S.part ? 'on' : i < S.part ? 'done' : ''}">${pic(i < S.part ? 'star' : k, '')}</i>`).join(''); };
+const live = run => S.view === 'play' && S.run === run;
+/* the hand shows where to tap; any tap hides it */
+const hint = (sel, run) => setTimeout(() => {
+  const el = live(run) && document.querySelector(sel); if (!el) return;
+  const box = el.getBoundingClientRect(), f = $('finger');
+  f.innerHTML = pic('finger', ''); f.hidden = false; f.style.transform = `translate(${box.left + box.width / 2 - 32}px,${box.top + box.height * .6}px)`;
+  f.classList.remove('tap'); void f.offsetWidth; f.classList.add('tap');
+}, 500);
+const step = () => { S.run = ++dots.play; $('finger').hidden = true; beads(); return S.run; };
+const ARROW = '<svg width="52" height="52" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 5l7 7-7 7"/></svg>';
+const SPEAKER = '<svg width="50" height="50" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9Z" fill="currentColor"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a9 9 0 0 1 0 12"/></svg>';
+
+const meet = async lead => {
+  const run = step(), k = S.words[S.i];
+  $('pane').innerHTML = `<button class="big" data-say="${k}" aria-label="Nghe từ ${label(k)}">${pic(k, '')}<b lang="en">${label(k)}</b><small>${WORDS[k].vi}</small></button><button class="arrow" data-go="1" aria-label="Tiếp">${ARROW}</button>`;
+  await wait(200); if (!live(run)) return;
+  await play(...(lead ? [lead] : []), 'a-' + k); if (!live(run)) return;
+  $('pane').querySelector('.arrow')?.classList.add('ready');
+  if (lead) hint('#pane .big', run); else if (S.i === 1) hint('#pane .arrow', run);
+};
+const listen = async lead => {
+  const run = step(), k = S.words[S.i], n = S.i < 2 ? 1 : 2;
+  const from = [...mix(S.words), ...mix(TOPICS[S.topic].words)].filter((x, i, a) => a.indexOf(x) === i), o = [];
+  for (const x of from) if (x !== k && o.length < n && ![k, ...o].some(y => clash(x, y))) o.push(x);
+  S.miss = 0;
+  $('pane').innerHTML = `<button class="ears" data-ask="${k}" aria-label="Nghe lại">${SPEAKER}</button><div class="cards ${n === 2 ? 'three' : ''}">${mix([k, ...o]).map(x => `<button class="card" data-pick="${x}" aria-label="${WORDS[x].vi}">${pic(x, '')}</button>`).join('')}</div>`;
+  await wait(250); if (live(run)) play(...(lead ? [lead] : []), ask(k));
+};
+const pickCard = async b => {
+  const run = S.run, k = S.words[S.i], x = b.dataset.pick; $('finger').hidden = true;
+  if (S.busy || b.classList.contains('away')) return;
+  if (x !== k) {
+    if (!S.miss++) note({ re: ['listen', k] }, false);
+    b.classList.add('away');
+    await play('a-' + x, ask(k)); // names what was tapped, then asks again
+    if (live(run) && S.miss > 1) hint(`[data-pick=${k}]`, run);
+    return;
+  }
+  S.busy = true; b.classList.add('ok', 'say');
+  if (!S.miss) note({ re: ['listen', k] }, true);
+  memo.know[k] = (+memo.know[k] || 0) + 1; keep();
+  await play('a-' + k); await wait(350); S.busy = false; if (!live(run)) return;
+  if (++S.i < S.words.length) listen(); else { S.part = 2; S.i = 0; pairs(); }
+};
+const pairs = async () => {
+  const run = step(), k = S.words.slice(0, 3); S.open = []; S.found = 0;
+  $('pane').innerHTML = `<div class="cards pairs">${mix([...k, ...k]).map(x => `<button class="card back" data-flip="${x}" aria-label="Thẻ úp">${pic('star', '')}</button>`).join('')}</div>`;
+  await wait(250); if (!live(run)) return;
+  await play('g-t3'); hint('.pairs .back', run);
+};
+const flip = async b => {
+  const run = S.run, x = b.dataset.flip; $('finger').hidden = true;
+  if (S.busy || !b.classList.contains('back')) return;
+  b.classList.remove('back'); b.innerHTML = pic(x, ''); b.setAttribute('aria-label', WORDS[x].vi); S.open.push(b);
+  const two = S.open.length === 2; if (two) S.busy = true;
+  await play('a-' + x); if (!two) return;
+  const [p, q] = S.open; S.open = [];
+  if (p.dataset.flip === q.dataset.flip) { p.classList.add('ok'); q.classList.add('ok'); S.found++; }
+  else { await wait(300); for (const c of [p, q]) { c.classList.add('back'); c.innerHTML = pic('star', ''); c.setAttribute('aria-label', 'Thẻ úp'); } }
+  S.busy = false; if (live(run) && S.found === 3) win();
+};
+const win = () => {
+  S.part = 3; step();
+  const colors = TOPICS.color.words;
+  $('pane').innerHTML = `<div id="win">${pic('trophy', 'cup')}<div class="row">${S.words.map(k => pic(k, '')).join('')}</div><button class="arrow ready" data-home="1" aria-label="Về bản đồ">${ARROW}</button></div>`
+    + colors.map((c, i) => `<div class="pop" style="left:${6 + i * 10}%;animation-delay:${i % 4 * .35}s" aria-hidden="true">${pic(c, '')}</div>`).join('');
+  play('x-great', 'g-win');
+};
+
 /* ---------- result ---------- */
 const finish = () => {
   const right = S.qs.filter((q, i) => S.picks[i] === q.ans).length;
@@ -556,26 +719,38 @@ const parent = () => {
   $('free').checked = memo.free;
   const w = asked();
   $('none').hidden = !!w.length; $('none').textContent = 'Chưa có từ nào. Khi bé chọn sai, từ đó sẽ hiện ở đây.';
-  $('weak').innerHTML = w.slice(0, 12).map(({ re: [how, k] }) => how === 'letter' ? tile(pic('key-' + k, ''), 'k-' + k, KEYS[k], `${HOW[how]}: ${k}`) : tile(pic(k, ''), 'a-' + k, k, `${WORDS[k].vi} (${HOW[how]})`)).join('');
+  $('weak').innerHTML = w.slice(0, 12).map(({ re: [how, k] }) => how === 'letter' ? tile(pic('key-' + k, ''), 'k-' + k, KEYS[k], `${HOW[how]}: ${k}`) : tile(pic(k, ''), 'a-' + k, label(k), `${WORDS[k].vi} (${HOW[how]})`)).join('');
   $('drill').hidden = !w.length;
-  const all = [...Object.keys(WORDS).map(k => [pic(k, ''), 'a-' + k, k, WORDS[k].vi]), ...Object.entries(KEYS).filter(([, k]) => !WORDS[k]).map(([l, k]) => [pic('key-' + l, ''), 'k-' + l, k, KEY_VI[k]])].sort((a, b) => a[2].localeCompare(b[2]));
-  $('count').textContent = `Kho từ: ${all.length} từ có tranh`;
-  $('bank').innerHTML = all.map(a => tile(...a)).join('');
+  const groups = [...Object.entries(TOPICS).map(([, t]) => [t.name, t.words.map(k => [k, pic(k, ''), 'a-' + k, label(k), WORDS[k].vi])]),
+    ['Từ của phần tập đọc', [...Object.keys(WORDS).filter(k => WORDS[k].cat === 'more').map(k => [k, pic(k, ''), 'a-' + k, k, WORDS[k].vi]), ...Object.entries(KEYS).filter(([, k]) => !WORDS[k]).map(([l, k]) => [k, pic('key-' + l, ''), 'k-' + l, k, KEY_VI[k]])]]];
+  $('count').textContent = `Kho từ: ${groups.reduce((n, g) => n + g[1].length, 0)} từ có tranh`;
+  $('bank').innerHTML = groups.map(([name, w]) => `<h4>${name}</h4><div class="words">${w.map(([k, ...a]) => tile(...a).replace('</button>', (knows(k) ? pic('star', 'got') : '') + '</button>')).join('')}</div>`).join('');
   for (const [id, on] of [['wipe', 1], ['sure', 0], ['nope', 0]]) $(id).hidden = !on;
 };
 
 /* ---------- wiring ---------- */
 $('adult').onclick = () => { stop(); S = {}; view('parent'); parent(); };
+$('swap').onclick = () => { memo.map = memo.map === 'topics' ? 'road' : 'topics'; keep(); stop(); view('start'); };
+$('stop').onclick = () => toMap();
+$('pane').onclick = e => {
+  const b = e.target.closest('button'); if (!b) return; const d = b.dataset;
+  if (d.say) { $('finger').hidden = true; b.classList.remove('say'); void b.offsetWidth; b.classList.add('say'); play('a-' + d.say); }
+  else if (d.go) { if (++S.i < S.words.length) meet(); else { S.part = 1; S.i = 0; listen('g-t2'); } }
+  else if (d.ask) { $('finger').hidden = true; play(ask(d.ask)); }
+  else if (d.pick) pickCard(b);
+  else if (d.flip) flip(b);
+  else if (d.home) toMap();
+};
 $('leave').onclick = () => toMap();
 $('weak').onclick = $('bank').onclick = e => { const b = e.target.closest('button'); if (b) play(b.dataset.c); };
 $('drill').onclick = () => begin('drill', asked().slice(0, 8).map(({ re: [how, k] }) => AGAIN[how](k)));
 $('wipe').onclick = () => { $('wipe').hidden = true; $('sure').hidden = $('nope').hidden = false; $('nope').focus(); };
 $('nope').onclick = () => parent();
-$('sure').onclick = () => { memo = { best: {}, free: false, seen: {}, weak: {} }; keep(); parent(); };
+$('sure').onclick = () => { memo = { best: {}, free: false, seen: {}, weak: {}, know: {}, map: 'topics' }; keep(); parent(); };
 const toMap = () => { endGuide(); stop(); S = {}; view('start'); };
 $('decor').onclick = e => { const b = e.target.closest('.pet'); if (b) { play(b.dataset.c); b.classList.remove('hop'); void b.offsetWidth; b.classList.add('hop'); } };
-$('stops').onclick = e => { const b = e.target.closest('button'); if (b) memo.seen[b.dataset.s] ? begin(b.dataset.s) : guide(b.dataset.s); };
-$('help').onclick = () => guide(S.mode === 'drill' ? { listen: 'n1', letter: 'r1', spell: 'r4' }[S.qs[S.i].re[0]] || 'r2' : S.mode, S);
+$('stops').onclick = e => { const b = e.target.closest('button'); if (b?.dataset.t) lesson(b.dataset.t); else if (b) memo.seen[b.dataset.s] ? begin(b.dataset.s) : guide(b.dataset.s); };
+$('help').onclick = () => S.mode === 'drill' && S.qs[S.i].re[0] === 'listen' ? speak() : guide(S.mode === 'drill' ? { letter: 'r1', spell: 'r4' }[S.qs[S.i].re[0]] || 'r2' : S.mode, S);
 $('free').onchange = e => { memo.free = e.target.checked; keep(); };
 $('tiles').onclick = e => { const b = e.target.closest('button'); if (b) play('k-' + b.dataset.l); };
 $('slots').onclick = e => { const b = e.target.closest('button'); if (b && S.picks[S.i] == null) { S.fill[+b.dataset.i] = null; draw(); } };
@@ -594,11 +769,15 @@ const start = d => {
   S = d; view(d.view); d.view === 'quiz' ? draw() : result();
 };
 let width = innerWidth;
-addEventListener('resize', () => { if (innerWidth !== width) { width = innerWidth; if (S.view === 'start') scenery(); } });
+addEventListener('resize', () => {
+  const moved = innerWidth !== width || (innerWidth >= 760 && memo.map === 'road'); // the wide reading map also follows the height
+  width = innerWidth; if (moved && S.view === 'start') scenery();
+});
 hot?.snapshot?.(() => $('quiz').classList.contains('demo') ? S.after || {} : S);
 hot?.ready ? hot.ready(start) : start(hot?.data);
 }
 </script>
+<script src="audio.js"></script>
 <script>if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});</script>
 </body>
 </html>

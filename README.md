@@ -1,6 +1,6 @@
-# Bé thử tiếng Anh
+# Bé học tiếng Anh
 
-Trò chơi tiếng Anh cho bé khoảng 6 tuổi, chạy ngay trên trình duyệt. Có 5 chặng: nghe từ, chữ cái đầu, ghép và đọc từ, xếp chữ, nghe và đọc câu. Không đăng nhập, không thu thập dữ liệu: điểm chỉ lưu trên máy đang dùng.
+Trò chơi tiếng Anh cho bé từ 4 tuổi, chạy ngay trên trình duyệt. Có 16 chủ đề học từ qua tranh và giọng đọc, không cần biết chữ, và 4 chặng tập đọc cho bé đã biết chữ cái. Không đăng nhập, không thu thập dữ liệu: điểm chỉ lưu trên máy đang dùng.
 
 ## Chạy thử trên máy
 
