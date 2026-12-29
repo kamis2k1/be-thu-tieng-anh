@@ -1,5 +1,5 @@
 // Keeps the game playable offline: answer from the saved copy, refresh it in the background.
-const CACHE = 'be-thu-v4';
+const CACHE = 'be-thu-v5';
 const FILES = ['./', 'pics.js', 'words.js', 'audio.js', 'manifest.webmanifest', 'icon-192.png'];
 
 self.addEventListener('install', e => {

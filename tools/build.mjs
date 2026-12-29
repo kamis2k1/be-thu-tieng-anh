@@ -30,18 +30,31 @@ const W={};
 for(const t in TOPICS)for(const [k,v] of Object.entries(TOPICS[t].words))W[k]=[v[0],v[1],v[2],t,v[3]];
 for(const [k,v] of Object.entries(MORE))W[k]=[...v,'more'];
 // one model word per letter: a tap on the letter says this word
-const KEYS={s:['sun','sun'],a:['apple','red-apple'],t:['tiger','tiger'],p:['pencil','pencil'],i:['insect','beetle'],n:['nose','nose-light'],m:['monkey','monkey-face'],d:['duck','duck'],g:['gift','wrapped-gift'],o:['octopus','octopus'],c:['cake','birthday-cake'],e:['elephant','elephant'],u:['umbrella','umbrella'],r:['rabbit','rabbit-face'],h:['helicopter','helicopter'],b:['butterfly','butterfly'],f:['fish','fish'],l:['lion','lion'],v:['violin','violin'],w:['watch','watch'],j:['jar','jar']};
+const KEYS={s:['sun','sun'],a:['apple','red-apple'],t:['tiger','tiger'],p:['pencil','pencil'],i:['insect','beetle'],n:['nose','nose-light'],m:['monkey','monkey-face'],d:['duck','duck'],g:['gift','wrapped-gift'],o:['octopus','octopus'],c:['cake','birthday-cake'],e:['elephant','elephant'],u:['umbrella','umbrella'],r:['rabbit','rabbit-face'],h:['helicopter','helicopter'],b:['butterfly','butterfly'],f:['fish','fish'],l:['lion','lion'],v:['violin','violin'],w:['watch','watch'],j:['jar','jar'],k:['kite','kite'],q:['queen','~queen'],y:['yo-yo','yo-yo'],z:['zebra','zebra']};
+// The alphabet in eight lessons. Three words a letter, each with the letter's usual first sound; x is heard at the end.
+const ABC=[
+{a:['apple','ant','ambulance'],b:['ball','bird','banana'],c:['cat','car','cake']},
+{d:['duck','dog','door'],e:['elephant','egg','envelope'],f:['fish','fan','frog']},
+{g:['gift','goat','guitar'],h:['hat','hen','horse'],i:['insect','igloo','ink']},
+{j:['jar','jellyfish','jeans'],k:['kite','key','kangaroo'],l:['lion','lemon','leaf']},
+{m:['monkey','moon','mango'],n:['nose','nut','nest'],o:['octopus','olive','ox']},
+{p:['pig','pen','pizza'],q:['queen','question','quilt'],r:['rabbit','robot','rainbow']},
+{s:['sun','star','soap'],t:['tiger','tomato','turtle'],u:['umbrella','up','undershirt'],v:['violin','van','volcano']},
+{w:['watch','wolf','watermelon'],x:['box','fox','ox'],y:['yo-yo','yellow','yarn'],z:['zebra','zero','zipper']}];
+// words of the alphabet lessons that no topic has: icon, Vietnamese
+const ABCW={ant:['ant','con kiến'],envelope:['envelope','phong bì'],insect:['beetle','côn trùng'],igloo:['~','nhà băng'],ink:['~','lọ mực'],jar:['jar','cái lọ'],jeans:['jeans','quần bò'],kangaroo:['kangaroo','chuột túi'],nest:['nest-with-eggs','tổ chim'],olive:['olive','quả ô liu'],ox:['ox','con bò đực'],queen:['~','nữ hoàng'],question:['red-question-mark','câu hỏi'],quilt:['~','chăn bông'],up:['up-arrow','hướng lên'],undershirt:['running-shirt','áo ba lỗ'],violin:['violin','đàn vi-ô-lông'],volcano:['volcano','núi lửa'],watch:['watch','đồng hồ đeo tay'],wolf:['wolf','chó sói'],box:['package','cái hộp'],'yo-yo':['yo-yo','cái yô-yô'],yarn:['yarn','cuộn len'],zero:['~','số không'],zipper:['~','khóa kéo']};
 const extra={sheaf:'sheaf-of-rice',lock:'locked',palm:'palm-tree',shell:'spiral-shell',shade:'beach-with-umbrella',hibiscus:'hibiscus',owl:'owl',camp:'camping',peak:'snow-capped-mountain',snowman:'snowman',finger:'backhand-index-pointing-up-light',pine:'evergreen-tree',oak:'deciduous-tree',tulip:'tulip',sunflower:'sunflower',mushroom:'mushroom',sunny:'sun-with-face',sleepy:'sleeping-face',trophy:'trophy',parrot:'parrot'};
-const P={};for(const l in KEYS)P['key-'+l]=KEYS[l][1];for(const k in W)if(W[k][0]!=='=')P[k]=W[k][0]; // '=' is drawn by the page: balloons and dots to count
+const P={};for(const l in KEYS)P['key-'+l]=KEYS[l][1];for(const k in ABCW)P[k]=ABCW[k][0];for(const k in W)if(W[k][0]!=='=')P[k]=W[k][0]; // '=' is drawn by the page: balloons and dots to count
 Object.assign(P,extra);
-const out={};for(const k in P){if(P[k][0]==='~'){out[k]=DRAWN[P[k].slice(1)||k];if(!out[k])console.log('MISSING',k);continue}
+const out={};for(const k in P){if(P[k]==='~queen'||k==='queen'){out[k]=s['woman-light'].body.replace(/id="([^"]+)"/g,`id="${k}-$1"`).replace(/url\(#([^)]+)\)/g,`url(#${k}-$1)`)+`<g transform="translate(7.500 -1.500) scale(.53)">${s.crown.body}</g>`;continue}
+ if(P[k][0]==='~'){out[k]=DRAWN[P[k].slice(1)||k];if(!out[k])console.log('MISSING',k);continue}
  if(!s[P[k]]){console.log('MISSING',k,P[k]);continue}
  // ids inside the drawings must stay unique once many are on one page
  out[k]=s[P[k]].body.replace(/id="([^"]+)"/g,`id="${k}-$1"`).replace(/url\(#([^)]+)\)/g,`url(#${k}-$1)`)}
 fs.writeFileSync('pics.js','// Drawings: Fluent Emoji by Microsoft, MIT licence; a few Vietnamese things drawn for this page. 32x32 viewBox.\nwindow.PICS = '+JSON.stringify(out,null,1)+';\n');
 const words=Object.fromEntries(Object.entries(W).map(([k,v])=>[k,{say:v[1].replace('+',''),vi:v[2],cat:v[3],...(v[4]?{en:v[4]}:{})}]));
 const KEYVI={sun:'mặt trời',tiger:'con hổ',insect:'côn trùng',gift:'món quà',octopus:'con bạch tuộc',umbrella:'cái ô',helicopter:'máy bay trực thăng',butterfly:'con bướm',violin:'đàn vi-ô-lông',watch:'đồng hồ đeo tay',jar:'cái lọ'};
-fs.writeFileSync('words.js','window.TOPICS = '+JSON.stringify(Object.fromEntries(Object.entries(TOPICS).map(([t,v])=>[t,{name:v.name,icon:v.icon,words:Object.keys(v.words)}])),null,1)+';\n'+'window.KEY_VI = '+JSON.stringify(KEYVI)+';\n'+'window.KEYS = '+JSON.stringify(Object.fromEntries(Object.entries(KEYS).map(([l,v])=>[l,v[0]])))+';\n'+'window.WORDS = {\n'+Object.entries(words).map(([k,v])=>` ${k}: ${JSON.stringify(v)}`).join(',\n')+'\n};\n');
+fs.writeFileSync('words.js','window.TOPICS = '+JSON.stringify(Object.fromEntries(Object.entries(TOPICS).map(([t,v])=>[t,{name:v.name,icon:v.icon,words:Object.keys(v.words)}])),null,1)+';\n'+'window.KEY_VI = '+JSON.stringify(KEYVI)+';\n'+'window.KEYS = '+JSON.stringify(Object.fromEntries(Object.entries(KEYS).map(([l,v])=>[l,v[0]])))+';\n'+'window.ABC = '+JSON.stringify(ABC)+';\n'+'window.ABC_WORDS = '+JSON.stringify(Object.fromEntries(Object.entries(ABCW).map(([k,v])=>[k,v[1]])))+';\n'+'window.WORDS = {\n'+Object.entries(words).map(([k,v])=>` ${k}: ${JSON.stringify(v)}`).join(',\n')+'\n};\n');
 const cap=t=>t[0].toUpperCase()+t.slice(1);
 const T={};for(const k in W){
   const [,say,,cat,en]=W[k],many=say[0]==='+',word=en||k;
@@ -65,4 +78,6 @@ for(const [k,p] of [['apple','apples'],['duck','ducks'],['star','stars'],['ball'
 for(const f of ['happy','sad','angry','sleepy'])T['s-'+f]=`I am ${f}.`;
 for(const c of Object.keys(TOPICS.color.words))T['s-'+c]=`The balloon is ${c}.`;
 Object.assign(T,{'x-good':'Very good!','x-great':'Great job!','x-try':'Good try!'});
+for(const u of ABC)for(const l in u){T['l-'+l]=`This is the letter ${l.toUpperCase()}.`;for(const w of u[l])if(w!==KEYS[l]?.[0]){if(!W[w]&&!ABCW[w])console.log('NO WORD',w);T['w-'+w]=cap(w)+'.'}}
+Object.assign(T,{'w-ant':'An ant!','w-envelope':'An envelope.'}); // unclear as single words
 fs.writeFileSync('tools/texts.json',JSON.stringify(T));console.log(Object.keys(T).length,'clips');

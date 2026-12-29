@@ -1,6 +1,6 @@
 # Bé học tiếng Anh
 
-Trò chơi tiếng Anh cho bé từ 4 tuổi, chạy ngay trên trình duyệt. Có 20 chủ đề học từ qua tranh và giọng đọc, không cần biết chữ, và 4 chặng tập đọc cho bé đã biết chữ cái. Không đăng nhập, không thu thập dữ liệu: điểm chỉ lưu trên máy đang dùng.
+Trò chơi tiếng Anh cho bé từ 4 tuổi, chạy ngay trên trình duyệt. Có 20 chủ đề học từ qua tranh và giọng đọc, không cần biết chữ, 8 bài học bảng chữ cái có tô chữ bằng ngón tay, và 4 chặng ôn chữ, tập đọc. Không đăng nhập, không thu thập dữ liệu: điểm chỉ lưu trên máy đang dùng.
 
 ## Chạy thử trên máy
 
