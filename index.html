@@ -9,7 +9,7 @@
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <meta name="theme-color" content="#ffcb2e">
-<meta name="description" content="Trò chơi tiếng Anh miễn phí cho bé từ 4 tuổi: 16 chủ đề học qua tranh và giọng đọc, thêm phần tập đọc cho bé biết chữ.">
+<meta name="description" content="Trò chơi tiếng Anh miễn phí cho bé từ 4 tuổi: 20 chủ đề học qua tranh và giọng đọc, thêm phần tập đọc cho bé biết chữ.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Andika:wght@400;700&family=Baloo+2:wght@600;800&display=swap">
 <style>
 :root{color-scheme:light;--sun:#ffcb2e;--ink:#2a1840;--red:#d9331f;--leaf:#1f7a3f;--hill:#56b04c;--card:#fff;--soft:#fff3c9}
@@ -223,7 +223,7 @@ svg{display:block}
     <ol id="stops"></ol>
   </div>
   <div class="doors"><button id="swap"></button><button id="adult">Góc ba mẹ</button></div>
-  <p class="note">Tranh: Fluent Emoji của Microsoft. Giọng đọc máy; giọng Việt dựng từ bộ VAIS-1000 (<a href="https://creativecommons.org/licenses/by/4.0/" style="color:inherit">CC BY 4.0</a>).</p>
+  <p class="note">Tranh: Fluent Emoji của Microsoft và vài tranh vẽ riêng. Giọng đọc máy; giọng Việt dựng từ bộ VAIS-1000 (<a href="https://creativecommons.org/licenses/by/4.0/" style="color:inherit">CC BY 4.0</a>).</p>
 </section>
 
 <section id="play" hidden>
@@ -289,7 +289,7 @@ const pic = (k, cls = 'one') => `<svg class="${cls}" viewBox="0 0 32 32" aria-hi
 /* ---------- drawings the icon set does not have ---------- */
 const COLORS = { red: ['#e02d22', 'đỏ'], blue: ['#2467d6', 'xanh dương'], green: ['#2f9e44', 'xanh lá'], yellow: ['#ffd21f', 'vàng'], orange: ['#ff8a1c', 'cam'], pink: ['#ff86bd', 'hồng'] };
 const balloon = c => `<svg class="one" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 22q-3 4 0 9" fill="none" stroke="#6b5a78" stroke-width=".9"/><path d="m16 20.5-2.2 3h4.4Z" fill="${COLORS[c][0]}" stroke="#2a1840" stroke-opacity=".25" stroke-width=".5"/><ellipse cx="16" cy="11.5" rx="8.6" ry="10" fill="${COLORS[c][0]}" stroke="#2a1840" stroke-opacity=".25" stroke-width=".5"/><ellipse cx="12.6" cy="7.5" rx="1.8" ry="3" fill="#fff" opacity=".6" transform="rotate(25 12.6 7.5)"/></svg>`;
-for (const [k, c] of [['purple', '#8e44d6'], ['black', '#2b2b33'], ['white', '#ffffff']]) COLORS[k] = [c, { purple: 'tím', black: 'đen', white: 'trắng' }[k]];
+for (const [k, c] of [['purple', '#8e44d6'], ['black', '#2b2b33'], ['white', '#ffffff'], ['brown', '#8a5230']]) COLORS[k] = [c, { purple: 'tím', black: 'đen', white: 'trắng', brown: 'nâu' }[k]];
 for (const c in COLORS) PICS[c] = balloon(c).replace(/^<svg[^>]*>|<\/svg>$/g, '');
 ['one', 'two', 'three', 'four', 'five', 'six'].forEach((k, i) => { // ducks to count, up to three in a row
   const n = i + 1, rows = n > 3 ? [Math.ceil(n / 2), Math.floor(n / 2)] : [n], z = n === 1 ? 26 : n === 2 ? 15 : 10.4;
@@ -364,7 +364,12 @@ const letterQ = l => build({ re: ['letter', l], skill: 'Chữ cái đầu', text
 const BLEND = ['cat', 'dog', 'bus', 'bed', 'bag', 'hat', 'bat', 'cap', 'map', 'van', 'pan', 'hen', 'pen', 'leg', 'web', 'pig', 'bin', 'bug', 'nut', 'cup'];
 const READ = [...BLEND, ...'fish bird frog duck lion milk rice cake egg book ball car bike chair house eye ear nose hand foot mouth bread'.split(' ')];
 const MIXED = [['hat', 'cap'], ['bus', 'van'], ['bin', 'cup'], ['hen', 'bird'], ['hen', 'duck'], ['car', 'van'], ['foot', 'leg'], ['pan', 'egg'], ['bat', 'bird'],
-  ['mom', 'girl'], ['mom', 'grandma'], ['dad', 'boy'], ['dad', 'grandpa'], ['boy', 'baby'], ['girl', 'baby'], ['shirt', 'coat'], ['shirt', 'dress'], ['whale', 'dolphin'], ['whale', 'fish'], ['shark', 'fish'], ['shark', 'dolphin'], ['shark', 'whale'], ['dolphin', 'fish'], ['cow', 'goat'], ['sheep', 'goat'], ['taxi', 'car'], ['truck', 'van'], ['rain', 'cloud'], ['rain', 'snow'], ['pen', 'pencil'], ['pencil', 'crayon'], ['pen', 'crayon'], ['foot', 'leg'], ['arm', 'leg'], ['arm', 'hand'], ['sad', 'angry'], ['duck', 'bird'], ['mango', 'lemon'], ['pizza', 'cheese'], ['mouth', 'tooth'], ['plane', 'helicopter'], ['house', 'door'], ['house', 'window'], ['happy', 'dance'], ['lion', 'bear'], ['five', 'six'], ['car', 'truck'], ['bus', 'taxi']]; // pictures a child could mistake
+  ['mom', 'girl'], ['mom', 'grandma'], ['dad', 'boy'], ['dad', 'grandpa'], ['boy', 'baby'], ['girl', 'baby'], ['shirt', 'coat'], ['shirt', 'dress'], ['whale', 'dolphin'], ['whale', 'fish'], ['shark', 'fish'], ['shark', 'dolphin'], ['shark', 'whale'], ['dolphin', 'fish'], ['cow', 'goat'], ['sheep', 'goat'], ['taxi', 'car'], ['truck', 'van'], ['rain', 'cloud'], ['rain', 'snow'], ['pen', 'pencil'], ['pencil', 'crayon'], ['pen', 'crayon'], ['foot', 'leg'], ['arm', 'leg'], ['arm', 'hand'], ['sad', 'angry'], ['duck', 'bird'], ['mango', 'lemon'], ['pizza', 'cheese'], ['mouth', 'tooth'], ['plane', 'helicopter'], ['house', 'door'], ['house', 'window'], ['happy', 'dance'], ['lion', 'bear'], ['five', 'six'], ['car', 'truck'], ['bus', 'taxi'],
+  ['rooster', 'hen'], ['rooster', 'bird'], ['chick', 'bird'], ['chick', 'hen'], ['chick', 'duck'], ['goose', 'duck'], ['goose', 'bird'], ['parrot', 'bird'], ['owl', 'bird'], ['buffalo', 'cow'], ['lotus', 'flower'], ['lotus', 'blossom'], ['blossom', 'flower'], ['hut', 'house'],
+  ['tangerine', 'orange'], ['pear', 'mango'], ['pear', 'avocado'], ['noodles', 'soup'], ['noodles', 'chopsticks'], ['noodles', 'bowl'], ['soup', 'bowl'], ['soup', 'cup'], ['sandwich', 'bread'], ['tea', 'cup'], ['tea', 'teapot'], ['cup', 'bowl'], ['bowl', 'spoon'], ['rice', 'bowl'], ['potato', 'sweetpotato'], ['potato', 'peanuts'],
+  ['motorbike', 'scooter'], ['motorbike', 'bike'], ['bike', 'scooter'], ['helmet', 'hat'], ['helmet', 'cap'], ['conicalhat', 'hat'], ['conicalhat', 'cap'], ['sandal', 'shoes'], ['mooncake', 'cookie'], ['ricecake', 'gift'], ['cake', 'ricecake'], ['cake', 'mooncake'], ['cake', 'candle'],
+  ['doctor', 'mom'], ['doctor', 'dad'], ['doctor', 'boy'], ['farmer', 'mom'], ['farmer', 'dad'], ['farmer', 'boy'], ['police', 'dad'], ['police', 'boy'], ['teacher', 'mom'], ['teacher', 'girl'], ['cook', 'mom'], ['cook', 'girl'], ['squid', 'octopus'], ['squid', 'jellyfish'], ['octopus', 'jellyfish'], ['onefinger', 'hand'], ['tongue', 'mouth'],
+  ['firetruck', 'truck'], ['ambulance', 'van'], ['ambulance', 'truck'], ['ambulance', 'car'], ['ambulance', 'firetruck'], ['tractor', 'truck'], ['balloon', 'ball'], ['balloon', 'red'], ['balloon', 'pink'], ['shorts', 'pants'], ['notebook', 'book'], ['school', 'house'], ['leaf', 'tree'], ['walk', 'run'], ['sing', 'dance'], ['brown', 'red'], ['brown', 'orange'], ['brown', 'black']]; // pictures a child could mistake
 const clash = (a, b) => MIXED.some(p => p.includes(a) && p.includes(b));
 /* wrong pictures share letters with the word, so guessing from the first letter is not enough */
 const near = (k, pool, n) => {
@@ -414,6 +419,7 @@ const stars = id => Math.max(0, Math.min(3, best(id) - PASS + 1)); // 6, 7, 8 ri
 /* the topic map: one topic a row on a phone, four on a wide screen; every four topics the land changes, up to the snowy top */
 const LANDS = [
   { hills: ['#a5dc5c', '#8bcf4c'], decor: [['oak', 104], ['sunflower', 60], ['tulip', 52], ['oak', 92]] },
+  { hills: ['#93e0c4', '#76d1b1'], decor: [['bamboo', 104], ['hut', 88], ['lotus', 62], ['sheaf', 78]] },
   { hills: ['#ffe28f', '#ffd873'], decor: [['palm', 112], ['shell', 52], ['shade', 92], ['hibiscus', 54]] },
   { hills: ['#5db866', '#4aa558'], decor: [['pine', 108], ['mushroom', 56], ['camp', 92], ['owl', 58]] },
   { hills: ['#dcecff', '#c3dcfa'], decor: [['peak', 120], ['snowman', 78], ['peak', 104], ['pine', 88]] }
@@ -427,7 +433,7 @@ const topicSpots = wide => {
   });
   const last = stops.at(-1), goal = wide ? [50, last[1] + 190] : [31, last[1] + gap];
   const decor = stops.map(([x, y], i) => {
-    const [k, z] = LANDS[Math.floor(i / 4) % 4].decor[i % 4];
+    const [k, z] = LANDS[Math.floor(i / 4) % LANDS.length].decor[i % 4];
     return wide ? [k, x > 80 ? 96.5 : x + 12.5, y - (i % 2 ? 74 : 40), z * .85] : [k, x < 50 ? 82 : 18, y - 6, z];
   });
   return { height: goal[1] + (wide ? 90 : 110), top: wide ? 200 : 180, stops, goal, decor };
@@ -473,7 +479,7 @@ const scenery = () => {
   $('total').textContent = topics ? `Bé đã biết ${Object.values(TOPICS).flatMap(t => t.words).filter(knows).length}/${total} từ` : `Tập đọc: ${ids.reduce((n, id) => n + stars(id), 0)}/${ids.length * 3} ngôi sao`;
   $('swap').innerHTML = topics ? `${pic('key-a', '')}Tập đọc` : `${pic('cow', '')}Học từ qua tranh`;
   if (topics) {
-    const all = Object.keys(TOPICS), next = all.find(t => !topicStars(t)) || all.find(t => topicStars(t) < 3), tint = ['#ff8a3d', '#ffd21f', '#ff86bd', '#5cc8ff', '#b58cff', '#fff3c9'];
+    const all = Object.keys(TOPICS), next = all.find(t => !topicStars(t)) || all.find(t => topicStars(t) < 3) || all.find(t => !TOPICS[t].words.every(knows)), tint = ['#ff8a3d', '#ffd21f', '#ff86bd', '#5cc8ff', '#b58cff', '#fff3c9'];
     $('stops').innerHTML = all.map((t, i) => `<li><button data-t="${t}" class="stop topic ${t === next ? 'now' : ''}" style="${at(...P.stops[i])};--c:${tint[i % 6]}" aria-label="${TOPICS[t].name}, ${topicStars(t)} sao"><span class="disc">${pic(TOPICS[t].icon, '')}</span><span class="tag">${TOPICS[t].name}</span>${t === next ? pic('finger', 'point') : ''}<span class="st">${[0, 1, 2].map(j => pic('star', j < topicStars(t) ? '' : 'off')).join('')}</span></button></li>`).join('');
     const y = next ? P.stops[all.indexOf(next)][1] : 0;
     if (y > innerHeight * .7) scrollTo(0, y - innerHeight * .45); // open at the topic to play next
@@ -623,7 +629,7 @@ const leaveGuide = () => { const { mode, after } = S; memo.seen[mode] = 1; keep(
 /* ---------- topic lessons: no letters, no wrong marks; a wrong tap names that picture and the child tries again ---------- */
 const ROUND = 5, dots = { play: 0 };
 const knows = k => Math.min(+memo.know[k] || 0, 1);
-const topicStars = t => { const w = TOPICS[t].words, n = w.filter(knows).length; return n === w.length ? 3 : n * 2 >= w.length ? 2 : n ? 1 : 0; };
+const topicStars = t => { const w = TOPICS[t].words, n = w.filter(knows).length; return n >= Math.min(7, w.length) ? 3 : n >= Math.min(4, Math.ceil(w.length / 2)) ? 2 : n ? 1 : 0; };
 const ask = k => WORDS[k].cat === 'color' ? 'c-' + k : 'q-' + k;
 const label = k => WORDS[k].en || k;
 const lesson = t => {
@@ -697,7 +703,7 @@ const flip = async b => {
 };
 const win = () => {
   S.part = 3; step();
-  const colors = TOPICS.color.words;
+  const colors = TOPICS.color.words.slice(0, 9);
   $('pane').innerHTML = `<div id="win">${pic('trophy', 'cup')}<div class="row">${S.words.map(k => pic(k, '')).join('')}</div><button class="arrow ready" data-home="1" aria-label="Về bản đồ">${ARROW}</button></div>`
     + colors.map((c, i) => `<div class="pop" style="left:${6 + i * 10}%;animation-delay:${i % 4 * .35}s" aria-hidden="true">${pic(c, '')}</div>`).join('');
   play('x-great', 'g-win');

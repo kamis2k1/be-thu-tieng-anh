@@ -13,7 +13,8 @@ window.TOPICS = {
    "horse",
    "sheep",
    "goat",
-   "bird"
+   "bird",
+   "mouse"
   ]
  },
  "fruit": {
@@ -27,7 +28,13 @@ window.TOPICS = {
    "watermelon",
    "pineapple",
    "lemon",
-   "grapes"
+   "grapes",
+   "coconut",
+   "papaya",
+   "dragonfruit",
+   "tangerine",
+   "avocado",
+   "pear"
   ]
  },
  "color": {
@@ -42,11 +49,12 @@ window.TOPICS = {
    "pink",
    "purple",
    "black",
-   "white"
+   "white",
+   "brown"
   ]
  },
  "family": {
-  "name": "Gia đình",
+  "name": "Mọi người",
   "icon": "baby",
   "words": [
    "mom",
@@ -55,7 +63,74 @@ window.TOPICS = {
    "grandma",
    "grandpa",
    "boy",
-   "girl"
+   "girl",
+   "doctor",
+   "farmer",
+   "police"
+  ]
+ },
+ "village": {
+  "name": "Làng quê",
+  "icon": "buffalo",
+  "words": [
+   "buffalo",
+   "rooster",
+   "chick",
+   "goose",
+   "snail",
+   "bee",
+   "butterfly",
+   "lotus",
+   "bamboo",
+   "hut"
+  ]
+ },
+ "dish": {
+  "name": "Món quê mình",
+  "icon": "noodles",
+  "words": [
+   "noodles",
+   "sandwich",
+   "springroll",
+   "shrimp",
+   "tea",
+   "chopsticks",
+   "corn",
+   "sweetpotato",
+   "chili",
+   "soup",
+   "peanuts"
+  ]
+ },
+ "around": {
+  "name": "Quanh nhà bé",
+  "icon": "motorbike",
+  "words": [
+   "motorbike",
+   "helmet",
+   "conicalhat",
+   "sandal",
+   "umbrella",
+   "fan",
+   "broom",
+   "basket",
+   "teapot",
+   "tv"
+  ]
+ },
+ "tet": {
+  "name": "Tết và lễ hội",
+  "icon": "lantern",
+  "words": [
+   "lantern",
+   "blossom",
+   "luckymoney",
+   "ricecake",
+   "mooncake",
+   "fireworks",
+   "dragon",
+   "candle",
+   "flag"
   ]
  },
  "wild": {
@@ -71,7 +146,11 @@ window.TOPICS = {
    "zebra",
    "snake",
    "fox",
-   "frog"
+   "frog",
+   "crocodile",
+   "deer",
+   "parrot",
+   "owl"
   ]
  },
  "number": {
@@ -100,7 +179,12 @@ window.TOPICS = {
    "cheese",
    "icecream",
    "carrot",
-   "tomato"
+   "tomato",
+   "potato",
+   "cucumber",
+   "meat",
+   "onion",
+   "candy"
   ]
  },
  "body": {
@@ -115,7 +199,9 @@ window.TOPICS = {
    "foot",
    "leg",
    "arm",
-   "tooth"
+   "tooth",
+   "tongue",
+   "onefinger"
   ]
  },
  "sea": {
@@ -129,7 +215,10 @@ window.TOPICS = {
    "dolphin",
    "octopus",
    "shark",
-   "penguin"
+   "penguin",
+   "squid",
+   "jellyfish",
+   "shell"
   ]
  },
  "vehicle": {
@@ -145,7 +234,10 @@ window.TOPICS = {
    "truck",
    "taxi",
    "van",
-   "helicopter"
+   "helicopter",
+   "firetruck",
+   "ambulance",
+   "tractor"
   ]
  },
  "toys": {
@@ -158,7 +250,11 @@ window.TOPICS = {
    "drum",
    "robot",
    "guitar",
-   "gift"
+   "gift",
+   "balloon",
+   "slide",
+   "puzzle",
+   "scooter"
   ]
  },
  "clothes": {
@@ -174,7 +270,10 @@ window.TOPICS = {
    "socks",
    "gloves",
    "coat",
-   "glasses"
+   "glasses",
+   "shorts",
+   "scarf",
+   "mask"
   ]
  },
  "home": {
@@ -191,7 +290,12 @@ window.TOPICS = {
    "phone",
    "cup",
    "spoon",
-   "toothbrush"
+   "toothbrush",
+   "bowl",
+   "light",
+   "bucket",
+   "mirror",
+   "soap"
   ]
  },
  "sky": {
@@ -207,7 +311,10 @@ window.TOPICS = {
    "snow",
    "fire",
    "flower",
-   "tree"
+   "tree",
+   "leaf",
+   "mountain",
+   "riceplant"
   ]
  },
  "school": {
@@ -220,7 +327,10 @@ window.TOPICS = {
    "bag",
    "ruler",
    "scissors",
-   "crayon"
+   "crayon",
+   "school",
+   "notebook",
+   "teacher"
   ]
  },
  "doing": {
@@ -232,6 +342,9 @@ window.TOPICS = {
    "sleep",
    "dance",
    "ride",
+   "walk",
+   "sing",
+   "cook",
    "happy",
    "sad",
    "angry"
@@ -252,6 +365,7 @@ window.WORDS = {
  sheep: {"say":"a sheep","vi":"con cừu","cat":"farm"},
  goat: {"say":"a goat","vi":"con dê","cat":"farm"},
  bird: {"say":"a bird","vi":"con chim","cat":"farm"},
+ mouse: {"say":"a mouse","vi":"con chuột","cat":"farm"},
  apple: {"say":"an apple","vi":"quả táo","cat":"fruit"},
  banana: {"say":"a banana","vi":"quả chuối","cat":"fruit"},
  strawberry: {"say":"a strawberry","vi":"quả dâu tây","cat":"fruit"},
@@ -260,6 +374,12 @@ window.WORDS = {
  pineapple: {"say":"a pineapple","vi":"quả dứa","cat":"fruit"},
  lemon: {"say":"a lemon","vi":"quả chanh vàng","cat":"fruit"},
  grapes: {"say":"grapes","vi":"chùm nho","cat":"fruit"},
+ coconut: {"say":"a coconut","vi":"quả dừa","cat":"fruit"},
+ papaya: {"say":"a papaya","vi":"quả đu đủ","cat":"fruit"},
+ dragonfruit: {"say":"a dragon fruit","vi":"thanh long","cat":"fruit","en":"dragon fruit"},
+ tangerine: {"say":"a tangerine","vi":"quả quýt","cat":"fruit"},
+ avocado: {"say":"an avocado","vi":"quả bơ","cat":"fruit"},
+ pear: {"say":"a pear","vi":"quả lê","cat":"fruit"},
  red: {"say":"red","vi":"màu đỏ","cat":"color"},
  blue: {"say":"blue","vi":"màu xanh dương","cat":"color"},
  green: {"say":"green","vi":"màu xanh lá","cat":"color"},
@@ -269,6 +389,7 @@ window.WORDS = {
  purple: {"say":"purple","vi":"màu tím","cat":"color"},
  black: {"say":"black","vi":"màu đen","cat":"color"},
  white: {"say":"white","vi":"màu trắng","cat":"color"},
+ brown: {"say":"brown","vi":"màu nâu","cat":"color"},
  mom: {"say":"my mom","vi":"mẹ","cat":"family"},
  dad: {"say":"my dad","vi":"bố","cat":"family"},
  baby: {"say":"a baby","vi":"em bé","cat":"family"},
@@ -276,6 +397,49 @@ window.WORDS = {
  grandpa: {"say":"my grandpa","vi":"ông","cat":"family"},
  boy: {"say":"a boy","vi":"bé trai","cat":"family"},
  girl: {"say":"a girl","vi":"bé gái","cat":"family"},
+ doctor: {"say":"a doctor","vi":"bác sĩ","cat":"family"},
+ farmer: {"say":"a farmer","vi":"bác nông dân","cat":"family"},
+ police: {"say":"a police officer","vi":"chú công an","cat":"family","en":"police officer"},
+ buffalo: {"say":"a buffalo","vi":"con trâu","cat":"village"},
+ rooster: {"say":"a rooster","vi":"gà trống","cat":"village"},
+ chick: {"say":"a chick","vi":"gà con","cat":"village"},
+ goose: {"say":"a goose","vi":"con ngỗng","cat":"village"},
+ snail: {"say":"a snail","vi":"con ốc sên","cat":"village"},
+ bee: {"say":"a bee","vi":"con ong","cat":"village"},
+ butterfly: {"say":"a butterfly","vi":"con bướm","cat":"village"},
+ lotus: {"say":"a lotus","vi":"hoa sen","cat":"village"},
+ bamboo: {"say":"bamboo","vi":"cây tre","cat":"village"},
+ hut: {"say":"a hut","vi":"nhà tranh","cat":"village"},
+ noodles: {"say":"noodles","vi":"bún phở","cat":"dish"},
+ sandwich: {"say":"a sandwich","vi":"bánh mì kẹp","cat":"dish"},
+ springroll: {"say":"a spring roll","vi":"nem rán","cat":"dish","en":"spring roll"},
+ shrimp: {"say":"a shrimp","vi":"con tôm","cat":"dish"},
+ tea: {"say":"tea","vi":"trà","cat":"dish"},
+ chopsticks: {"say":"chopsticks","vi":"đôi đũa","cat":"dish"},
+ corn: {"say":"corn","vi":"bắp ngô","cat":"dish"},
+ sweetpotato: {"say":"a sweet potato","vi":"khoai lang","cat":"dish","en":"sweet potato"},
+ chili: {"say":"a chili","vi":"quả ớt","cat":"dish"},
+ soup: {"say":"soup","vi":"canh","cat":"dish"},
+ peanuts: {"say":"peanuts","vi":"đậu phộng","cat":"dish"},
+ motorbike: {"say":"a motorbike","vi":"xe máy","cat":"around"},
+ helmet: {"say":"a helmet","vi":"mũ bảo hiểm","cat":"around"},
+ conicalhat: {"say":"a conical hat","vi":"nón lá","cat":"around","en":"conical hat"},
+ sandal: {"say":"a sandal","vi":"chiếc dép","cat":"around"},
+ umbrella: {"say":"an umbrella","vi":"cái ô","cat":"around"},
+ fan: {"say":"a fan","vi":"cái quạt","cat":"around"},
+ broom: {"say":"a broom","vi":"cái chổi","cat":"around"},
+ basket: {"say":"a basket","vi":"cái giỏ","cat":"around"},
+ teapot: {"say":"a teapot","vi":"ấm trà","cat":"around"},
+ tv: {"say":"a TV","vi":"ti vi","cat":"around","en":"TV"},
+ lantern: {"say":"a lantern","vi":"đèn lồng","cat":"tet"},
+ blossom: {"say":"a peach blossom","vi":"hoa đào","cat":"tet","en":"peach blossom"},
+ luckymoney: {"say":"lucky money","vi":"lì xì","cat":"tet","en":"lucky money"},
+ ricecake: {"say":"a rice cake","vi":"bánh chưng","cat":"tet","en":"rice cake"},
+ mooncake: {"say":"a moon cake","vi":"bánh trung thu","cat":"tet","en":"moon cake"},
+ fireworks: {"say":"fireworks","vi":"pháo hoa","cat":"tet"},
+ dragon: {"say":"a dragon","vi":"con rồng","cat":"tet"},
+ candle: {"say":"a candle","vi":"cây nến","cat":"tet"},
+ flag: {"say":"a flag","vi":"lá cờ","cat":"tet"},
  lion: {"say":"a lion","vi":"sư tử","cat":"wild"},
  tiger: {"say":"a tiger","vi":"con hổ","cat":"wild"},
  elephant: {"say":"an elephant","vi":"con voi","cat":"wild"},
@@ -286,6 +450,10 @@ window.WORDS = {
  snake: {"say":"a snake","vi":"con rắn","cat":"wild"},
  fox: {"say":"a fox","vi":"con cáo","cat":"wild"},
  frog: {"say":"a frog","vi":"con ếch","cat":"wild"},
+ crocodile: {"say":"a crocodile","vi":"cá sấu","cat":"wild"},
+ deer: {"say":"a deer","vi":"con nai","cat":"wild"},
+ parrot: {"say":"a parrot","vi":"con vẹt","cat":"wild"},
+ owl: {"say":"an owl","vi":"con cú","cat":"wild"},
  one: {"say":"one duck","vi":"một con vịt","cat":"number"},
  two: {"say":"two ducks","vi":"hai con vịt","cat":"number"},
  three: {"say":"three ducks","vi":"ba con vịt","cat":"number"},
@@ -303,6 +471,11 @@ window.WORDS = {
  icecream: {"say":"ice cream","vi":"kem","cat":"food","en":"ice cream"},
  carrot: {"say":"a carrot","vi":"cà rốt","cat":"food"},
  tomato: {"say":"a tomato","vi":"cà chua","cat":"food"},
+ potato: {"say":"a potato","vi":"khoai tây","cat":"food"},
+ cucumber: {"say":"a cucumber","vi":"dưa chuột","cat":"food"},
+ meat: {"say":"meat","vi":"thịt","cat":"food"},
+ onion: {"say":"an onion","vi":"củ hành","cat":"food"},
+ candy: {"say":"candy","vi":"cái kẹo","cat":"food"},
  eye: {"say":"an eye","vi":"mắt","cat":"body"},
  ear: {"say":"an ear","vi":"tai","cat":"body"},
  nose: {"say":"a nose","vi":"mũi","cat":"body"},
@@ -312,6 +485,8 @@ window.WORDS = {
  leg: {"say":"a leg","vi":"cái chân","cat":"body"},
  arm: {"say":"an arm","vi":"cánh tay","cat":"body"},
  tooth: {"say":"a tooth","vi":"cái răng","cat":"body"},
+ tongue: {"say":"a tongue","vi":"cái lưỡi","cat":"body"},
+ onefinger: {"say":"a finger","vi":"ngón tay","cat":"body","en":"finger"},
  fish: {"say":"a fish","vi":"con cá","cat":"sea"},
  crab: {"say":"a crab","vi":"con cua","cat":"sea"},
  turtle: {"say":"a turtle","vi":"con rùa","cat":"sea"},
@@ -320,6 +495,9 @@ window.WORDS = {
  octopus: {"say":"an octopus","vi":"bạch tuộc","cat":"sea"},
  shark: {"say":"a shark","vi":"cá mập","cat":"sea"},
  penguin: {"say":"a penguin","vi":"chim cánh cụt","cat":"sea"},
+ squid: {"say":"a squid","vi":"con mực","cat":"sea"},
+ jellyfish: {"say":"a jellyfish","vi":"con sứa","cat":"sea"},
+ shell: {"say":"a shell","vi":"vỏ ốc","cat":"sea"},
  car: {"say":"a car","vi":"ô tô","cat":"vehicle"},
  bus: {"say":"a bus","vi":"xe buýt","cat":"vehicle"},
  bike: {"say":"a bike","vi":"xe đạp","cat":"vehicle"},
@@ -330,6 +508,9 @@ window.WORDS = {
  taxi: {"say":"a taxi","vi":"xe taxi","cat":"vehicle"},
  van: {"say":"a van","vi":"xe van","cat":"vehicle"},
  helicopter: {"say":"a helicopter","vi":"trực thăng","cat":"vehicle"},
+ firetruck: {"say":"a fire truck","vi":"xe cứu hỏa","cat":"vehicle","en":"fire truck"},
+ ambulance: {"say":"an ambulance","vi":"xe cứu thương","cat":"vehicle"},
+ tractor: {"say":"a tractor","vi":"máy cày","cat":"vehicle"},
  ball: {"say":"a ball","vi":"quả bóng","cat":"toys"},
  teddy: {"say":"a teddy bear","vi":"gấu bông","cat":"toys","en":"teddy bear"},
  kite: {"say":"a kite","vi":"cái diều","cat":"toys"},
@@ -337,6 +518,10 @@ window.WORDS = {
  robot: {"say":"a robot","vi":"rô-bốt","cat":"toys"},
  guitar: {"say":"a guitar","vi":"đàn ghi-ta","cat":"toys"},
  gift: {"say":"a gift","vi":"món quà","cat":"toys"},
+ balloon: {"say":"a balloon","vi":"bóng bay","cat":"toys"},
+ slide: {"say":"a slide","vi":"cầu trượt","cat":"toys"},
+ puzzle: {"say":"a puzzle","vi":"mảnh ghép","cat":"toys"},
+ scooter: {"say":"a scooter","vi":"xe trượt","cat":"toys"},
  hat: {"say":"a hat","vi":"cái mũ","cat":"clothes"},
  cap: {"say":"a cap","vi":"mũ lưỡi trai","cat":"clothes"},
  shirt: {"say":"a shirt","vi":"cái áo","cat":"clothes"},
@@ -347,6 +532,9 @@ window.WORDS = {
  gloves: {"say":"gloves","vi":"găng tay","cat":"clothes"},
  coat: {"say":"a coat","vi":"áo khoác","cat":"clothes"},
  glasses: {"say":"glasses","vi":"cái kính","cat":"clothes"},
+ shorts: {"say":"shorts","vi":"quần đùi","cat":"clothes"},
+ scarf: {"say":"a scarf","vi":"khăn quàng","cat":"clothes"},
+ mask: {"say":"a mask","vi":"khẩu trang","cat":"clothes"},
  house: {"say":"a house","vi":"ngôi nhà","cat":"home"},
  bed: {"say":"a bed","vi":"cái giường","cat":"home"},
  chair: {"say":"a chair","vi":"cái ghế","cat":"home"},
@@ -358,6 +546,11 @@ window.WORDS = {
  cup: {"say":"a cup","vi":"cái cốc","cat":"home"},
  spoon: {"say":"a spoon","vi":"cái thìa","cat":"home"},
  toothbrush: {"say":"a toothbrush","vi":"bàn chải","cat":"home"},
+ bowl: {"say":"a bowl","vi":"cái bát","cat":"home"},
+ light: {"say":"a light","vi":"bóng đèn","cat":"home"},
+ bucket: {"say":"a bucket","vi":"cái xô","cat":"home"},
+ mirror: {"say":"a mirror","vi":"cái gương","cat":"home"},
+ soap: {"say":"soap","vi":"xà phòng","cat":"home"},
  sun: {"say":"the sun","vi":"mặt trời","cat":"sky"},
  moon: {"say":"the moon","vi":"mặt trăng","cat":"sky"},
  star: {"say":"a star","vi":"ngôi sao","cat":"sky"},
@@ -368,6 +561,9 @@ window.WORDS = {
  fire: {"say":"fire","vi":"lửa","cat":"sky"},
  flower: {"say":"a flower","vi":"bông hoa","cat":"sky"},
  tree: {"say":"a tree","vi":"cái cây","cat":"sky"},
+ leaf: {"say":"a leaf","vi":"chiếc lá","cat":"sky"},
+ mountain: {"say":"a mountain","vi":"ngọn núi","cat":"sky"},
+ riceplant: {"say":"a rice plant","vi":"cây lúa","cat":"sky","en":"rice plant"},
  book: {"say":"a book","vi":"quyển sách","cat":"school"},
  pencil: {"say":"a pencil","vi":"bút chì","cat":"school"},
  pen: {"say":"a pen","vi":"bút bi","cat":"school"},
@@ -375,11 +571,17 @@ window.WORDS = {
  ruler: {"say":"a ruler","vi":"cái thước","cat":"school"},
  scissors: {"say":"scissors","vi":"cái kéo","cat":"school"},
  crayon: {"say":"a crayon","vi":"bút sáp","cat":"school"},
+ school: {"say":"a school","vi":"trường học","cat":"school"},
+ notebook: {"say":"a notebook","vi":"quyển vở","cat":"school"},
+ teacher: {"say":"my teacher","vi":"cô giáo","cat":"school"},
  run: {"say":"running","vi":"đang chạy","cat":"doing","en":"running"},
  swim: {"say":"swimming","vi":"đang bơi","cat":"doing","en":"swimming"},
  sleep: {"say":"sleeping","vi":"đang ngủ","cat":"doing","en":"sleeping"},
  dance: {"say":"dancing","vi":"đang nhảy múa","cat":"doing","en":"dancing"},
  ride: {"say":"riding a bike","vi":"đang đạp xe","cat":"doing","en":"riding a bike"},
+ walk: {"say":"walking","vi":"đang đi bộ","cat":"doing","en":"walking"},
+ sing: {"say":"singing","vi":"đang hát","cat":"doing","en":"singing"},
+ cook: {"say":"cooking","vi":"đang nấu ăn","cat":"doing","en":"cooking"},
  happy: {"say":"happy","vi":"vui","cat":"doing"},
  sad: {"say":"sad","vi":"buồn","cat":"doing"},
  angry: {"say":"angry","vi":"tức giận","cat":"doing"},
