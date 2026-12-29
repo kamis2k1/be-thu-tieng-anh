@@ -104,15 +104,14 @@ svg{display:block}
 
 /* the two maps */
 #start[data-map=road] .topics,#start[data-map=topics] .stage{display:none}
-.stop.topic{width:33%;max-width:190px}
-.stop.topic .disc{width:92px;height:92px}
-.stop.topic .disc>svg{width:70px;height:70px;margin-top:-12px}
-.stop.topic .tag{font-size:16px;padding:2px 10px;margin-top:-12px}
-.stop.topic .st svg{width:20px;height:20px}
-.doors{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;padding:14px 16px 6px}
-.doors button{background:var(--soft);font-size:19px;min-height:60px;display:flex;align-items:center;gap:10px;box-shadow:0 5px 0 #2f7d31}
-.doors svg{width:40px;height:40px}
-@media(min-width:760px){.stop.topic{width:16%}.stop.topic .disc{width:104px;height:104px}.stop.topic .disc>svg{width:80px;height:80px}}
+.stop.topic{width:190px}
+.stop.topic .disc{width:136px;height:136px}
+.stop.topic .disc>svg{width:104px;height:104px;margin-top:-14px}
+.stop.topic .tag{font-size:22px;padding:3px 16px;margin-top:-16px}
+.stop.topic .st svg{width:26px;height:26px}
+.doors{display:flex;gap:10px;justify-content:center;padding:8px 12px max(12px,env(safe-area-inset-bottom));position:sticky;bottom:0;z-index:5;pointer-events:none}
+.doors button{pointer-events:auto;background:#fff;font-size:18px;line-height:1.15;min-height:54px;padding:6px 16px;display:flex;align-items:center;gap:8px;box-shadow:0 4px 0 rgba(20,50,60,.35)}
+.doors svg{width:34px;height:34px}
 
 /* quiz */
 #quiz{min-height:100%;width:min(100%,860px);margin:auto;padding:14px 16px 20px;display:flex;flex-direction:column;gap:14px}
@@ -412,12 +411,26 @@ const keep = () => { try { localStorage.setItem(RK, JSON.stringify(memo)); } cat
 const ids = Object.keys(STAGES), best = id => +memo.best[id] || 0;
 const isOpen = id => { const i = ids.indexOf(id); return memo.free || !i || best(id) > 0 || best(ids[i - 1]) >= PASS; };
 const stars = id => Math.max(0, Math.min(3, best(id) - PASS + 1)); // 6, 7, 8 right = 1, 2, 3 stars
-/* the topic map: a road that winds left to right, then back */
-const topicSpots = (wide, w) => {
-  const cols = wide ? 6 : 3, gap = wide ? 172 : 152, y0 = wide ? 300 : 240, all = Object.keys(TOPICS);
-  const stops = all.map((_, i) => { const row = Math.floor(i / cols), c = i % cols; return [(row % 2 ? cols - 1 - c : c) * 100 / cols + 50 / cols, y0 + row * gap + (c % 2 ? 26 : 0)]; });
-  const rows = Math.ceil(all.length / cols), last = stops.at(-1), end = (rows - 1) % 2 ? -1 : 1;
-  return { rows, height: y0 + rows * gap - 20, stops, goal: [last[0] + end * 100 / cols, last[1]] };
+/* the topic map: one topic a row on a phone, four on a wide screen; every four topics the land changes, up to the snowy top */
+const LANDS = [
+  { hills: ['#a5dc5c', '#8bcf4c'], decor: [['oak', 104], ['sunflower', 60], ['tulip', 52], ['oak', 92]] },
+  { hills: ['#ffe28f', '#ffd873'], decor: [['palm', 112], ['shell', 52], ['shade', 92], ['hibiscus', 54]] },
+  { hills: ['#5db866', '#4aa558'], decor: [['pine', 108], ['mushroom', 56], ['camp', 92], ['owl', 58]] },
+  { hills: ['#dcecff', '#c3dcfa'], decor: [['peak', 120], ['snowman', 78], ['peak', 104], ['pine', 88]] }
+];
+const topicSpots = wide => {
+  const all = Object.keys(TOPICS), gap = wide ? 250 : 190, y0 = wide ? 330 : 290;
+  const stops = all.map((_, i) => {
+    if (!wide) return [i % 2 ? 69 : 31, y0 + i * gap];
+    const row = Math.floor(i / 4), c = i % 4;
+    return [(row % 2 ? 3 - c : c) * 25 + 12.5, y0 + row * gap + (c % 2 ? 34 : 0)];
+  });
+  const last = stops.at(-1), goal = wide ? [50, last[1] + 190] : [31, last[1] + gap];
+  const decor = stops.map(([x, y], i) => {
+    const [k, z] = LANDS[Math.floor(i / 4) % 4].decor[i % 4];
+    return wide ? [k, x > 80 ? 96.5 : x + 12.5, y - (i % 2 ? 74 : 40), z * .85] : [k, x < 50 ? 82 : 18, y - 6, z];
+  });
+  return { height: goal[1] + (wide ? 90 : 110), top: wide ? 200 : 180, stops, goal, decor };
 };
 /* places on the reading map: x in %, y in px on a phone and in % on a wide screen */
 const SPOTS = {
@@ -431,22 +444,23 @@ const SPOTS = {
 const PETS = { butterfly: ['key-b', 'k-b'], rabbit: ['rabbit', 'k-r'], tiger: ['key-t', 'k-t'], duck: ['duck', 'k-d'] };
 const HILLS = ['#a5dc5c', '#8bcf4c', '#74c046', '#5fb243', '#4aa53f'];
 const scenery = () => {
-  const w = $('map').clientWidth, wide = innerWidth >= 760, topics = memo.map === 'topics', T = topicSpots(wide, w); if (!w) return;
+  const w = $('map').clientWidth, wide = innerWidth >= 760, topics = memo.map === 'topics', T = topicSpots(wide); if (!w) return;
   $('map').style.height = topics ? T.height + 'px' : '';
   const h = $('map').clientHeight, Y = y => wide && !topics ? y / 100 * h : y;
-  const P = topics ? { ...T, pets: [], decor: [['sunny', wide ? 92 : 89, wide ? 90 : 158, wide ? 104 : 66], ['cloud', wide ? 14 : 8, wide ? 80 : 142, wide ? 120 : 74, 1], ['cloud', wide ? 76 : 62, wide ? 130 : 160, wide ? 96 : 58, 1]] } : SPOTS[wide ? 'wide' : 'tall'];
+  const P = topics ? { ...T, pets: [], decor: [...T.decor, ['sunny', wide ? 92 : 88, wide ? 90 : 160, wide ? 104 : 70], ['cloud', wide ? 14 : 8, wide ? 80 : 142, wide ? 120 : 74, 1], ['cloud', wide ? 76 : 62, wide ? 130 : 160, wide ? 96 : 58, 1]] } : SPOTS[wide ? 'wide' : 'tall'];
   const at = (x, y, z) => `left:${x}%;top:${Y(y)}px${z ? `;width:${z}px` : ''}`;
-  const top = topics ? wide ? 200 : 176 : wide ? h * .34 : 176, step = (h - top) / HILLS.length;
+  const hills = topics ? LANDS.flatMap(l => l.hills) : HILLS;
+  const top = topics ? T.top : wide ? h * .34 : 176, step = (h - top) / hills.length;
   const pts = [...P.stops, P.goal].map(([x, y]) => [x / 100 * w, Y(y) + 26]);
   const road = pts.map(([x, y], i) => {
     if (!i) return `M${x} ${y}`;
     const [a, b] = pts[i - 1], mx = (a + x) / 2, my = (b + y) / 2;
-    if (topics && Math.abs(x - a) < w * .05) { const out = a > w / 2 ? 1 : -1, r = Math.min(w * .13, 90); return `C${a + out * r} ${b} ${x + out * r} ${y} ${x} ${y}`; }
-    return wide || topics ? `C${mx} ${b} ${mx} ${y} ${x} ${y}` : `C${a} ${my + 20} ${x} ${my - 20} ${x} ${y}`;
+    if (topics && wide && Math.abs(x - a) < w * .05) { const out = a > w / 2 ? 1 : -1, r = w * .11; return `C${a + out * r} ${b} ${x + out * r} ${y} ${x} ${y}`; }
+    return wide ? `C${mx} ${b} ${mx} ${y} ${x} ${y}` : `C${a} ${my + 20} ${x} ${my - 20} ${x} ${y}`;
   }).join('');
   const line = (c, n, dash = '') => `<path d="${road}" fill="none" stroke="${c}" stroke-width="${n}" stroke-dasharray="${dash}" stroke-linecap="round"/>`;
   $('land').setAttribute('viewBox', `0 0 ${w} ${h}`);
-  $('land').innerHTML = `<rect width="${w}" height="${h}" fill="#58c4f6"/>` + HILLS.map((c, i) => {
+  $('land').innerHTML = `<rect width="${w}" height="${h}" fill="#58c4f6"/>` + hills.map((c, i) => {
     const y = top + i * step, d = (i % 2 ? -1 : 1) * Math.min(46, w * .09);
     return `<path d="M0 ${y}Q${w * .25} ${y - d * 1.6} ${w * .5} ${y}T${w} ${y}V${h}H0Z" fill="${c}"/>`;
   }).join('') + line('#c98f3e', 50) + line('#ffe3a1', 38) + line('#fff', 5, '2 20');
@@ -455,12 +469,14 @@ const scenery = () => {
     + `<div class="goal ${(topics ? Object.keys(TOPICS).every(t => topicStars(t) === 3) : ids.every(id => best(id) >= PASS)) ? '' : 'far'}" style="${at(...P.goal)}" aria-hidden="true">${pic('trophy', '')}</div>`;
   const now = ids.find(id => isOpen(id) && best(id) < PASS);
   const total = Object.values(TOPICS).reduce((n, t) => n + t.words.length, 0);
-  $('start').dataset.map = memo.map;
+  $('start').dataset.map = memo.map; $('start').style.background = hills.at(-1);
   $('total').textContent = topics ? `Bé đã biết ${Object.values(TOPICS).flatMap(t => t.words).filter(knows).length}/${total} từ` : `Tập đọc: ${ids.reduce((n, id) => n + stars(id), 0)}/${ids.length * 3} ngôi sao`;
-  $('swap').innerHTML = topics ? `${pic('key-a', '')}Tập đọc, cho bé biết chữ` : `${pic('cow', '')}Học từ qua tranh`;
+  $('swap').innerHTML = topics ? `${pic('key-a', '')}Tập đọc` : `${pic('cow', '')}Học từ qua tranh`;
   if (topics) {
     const all = Object.keys(TOPICS), next = all.find(t => !topicStars(t)) || all.find(t => topicStars(t) < 3), tint = ['#ff8a3d', '#ffd21f', '#ff86bd', '#5cc8ff', '#b58cff', '#fff3c9'];
     $('stops').innerHTML = all.map((t, i) => `<li><button data-t="${t}" class="stop topic ${t === next ? 'now' : ''}" style="${at(...P.stops[i])};--c:${tint[i % 6]}" aria-label="${TOPICS[t].name}, ${topicStars(t)} sao"><span class="disc">${pic(TOPICS[t].icon, '')}</span><span class="tag">${TOPICS[t].name}</span>${t === next ? pic('finger', 'point') : ''}<span class="st">${[0, 1, 2].map(j => pic('star', j < topicStars(t) ? '' : 'off')).join('')}</span></button></li>`).join('');
+    const y = next ? P.stops[all.indexOf(next)][1] : 0;
+    if (y > innerHeight * .7) scrollTo(0, y - innerHeight * .45); // open at the topic to play next
     return;
   }
   $('stops').innerHTML = ids.map((id, i) => {
@@ -763,6 +779,7 @@ $('again').onclick = () => S.mode === 'drill' ? $('adult').click() : begin(S.mod
 $('redo').onclick = () => begin(S.mode, S.qs.filter((q, i) => S.picks[i] !== q.ans).map(q => q.spell ? spellQ(q.spell) : build(q, q.opts[q.ans], q.opts.filter((_, i) => i !== q.ans))));
 $('miss').onclick = e => { const b = e.target.closest('button'); if (b) play(b.dataset.c); };
 
+if ('scrollRestoration' in history) history.scrollRestoration = 'manual'; // the map chooses where to open
 const hot = window.claude?.hot;
 const start = d => {
   if (!(STAGES[d?.mode] || d?.mode === 'drill') || !['quiz', 'done'].includes(d.view)) return view('start'); // rounds of older versions start over

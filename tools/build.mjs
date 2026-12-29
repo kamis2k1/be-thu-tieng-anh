@@ -26,7 +26,7 @@ for(const t in TOPICS)for(const [k,v] of Object.entries(TOPICS[t].words))W[k]=[v
 for(const [k,v] of Object.entries(MORE))W[k]=[...v,'more'];
 // one model word per letter: a tap on the letter says this word
 const KEYS={s:['sun','sun'],a:['apple','red-apple'],t:['tiger','tiger'],p:['pencil','pencil'],i:['insect','beetle'],n:['nose','nose-light'],m:['monkey','monkey-face'],d:['duck','duck'],g:['gift','wrapped-gift'],o:['octopus','octopus'],c:['cake','birthday-cake'],e:['elephant','elephant'],u:['umbrella','umbrella'],r:['rabbit','rabbit-face'],h:['helicopter','helicopter'],b:['butterfly','butterfly'],f:['fish','fish'],l:['lion','lion'],v:['violin','violin'],w:['watch','watch'],j:['jar','jar']};
-const extra={lock:'locked',finger:'backhand-index-pointing-up-light',pine:'evergreen-tree',oak:'deciduous-tree',tulip:'tulip',sunflower:'sunflower',mushroom:'mushroom',sunny:'sun-with-face',sleepy:'sleeping-face',trophy:'trophy',parrot:'parrot'};
+const extra={lock:'locked',palm:'palm-tree',shell:'spiral-shell',shade:'beach-with-umbrella',hibiscus:'hibiscus',owl:'owl',camp:'camping',peak:'snow-capped-mountain',snowman:'snowman',finger:'backhand-index-pointing-up-light',pine:'evergreen-tree',oak:'deciduous-tree',tulip:'tulip',sunflower:'sunflower',mushroom:'mushroom',sunny:'sun-with-face',sleepy:'sleeping-face',trophy:'trophy',parrot:'parrot'};
 const P={};for(const l in KEYS)P['key-'+l]=KEYS[l][1];for(const k in W)if(W[k][0]!=='=')P[k]=W[k][0]; // '=' is drawn by the page: balloons and dots to count
 Object.assign(P,extra);
 const out={};for(const k in P){if(!s[P[k]]){console.log('MISSING',k,P[k]);continue}
