@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <title>Bé học tiếng Anh</title>
 <meta name="claude:search" content="A basic English learning game for young children, from about four, with spoken Vietnamese guidance. The home page is an illustrated map of twenty picture topics such as farm animals, fruit, colours, family and vehicles; each lesson is hearing five words, tapping the right picture, then a matching-pairs game, with no reading. A second map teaches the alphabet in eight lessons with finger tracing, then early reading: first letters, blending, spelling tiles and short sentences. Bright picture-book look, kids vocabulary and phonics game.">
+<meta name="robots" content="noindex,nofollow">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png">
@@ -120,9 +121,14 @@ svg{display:block}
 .four b{font:700 clamp(16px,4.6vw,26px)/1.2 Andika,sans-serif}
 .four b u{color:var(--red);text-decoration:none}
 .four small{display:block;font:400 14px/1.25 Andika,sans-serif}
-.tale{background:var(--card);border-radius:36px;padding:12px 12px 16px;width:min(100%,560px,calc((100vh - 330px)*1.33));min-width:min(100%,280px);display:grid;justify-items:center;box-shadow:0 8px 0 #d79d00}
+.tale{background:var(--card);border-radius:36px;padding:12px 12px 16px;width:min(100%,560px,calc((100vh - 356px)*1.33));min-width:min(100%,280px);display:grid;justify-items:center;box-shadow:0 8px 0 #d79d00}
 .tale svg{width:100%;height:auto;border-radius:26px}
 .tale b{font:700 clamp(21px,5.8vw,32px)/1.25 Andika,sans-serif;margin-top:10px}
+.tale em{font:800 20px/1.2 "Baloo 2",sans-serif;color:var(--red);margin-top:8px}
+.duo{display:flex;justify-content:center;gap:6%;width:100%;padding:10px 0 6px}
+.tale .duo svg{width:42%;border-radius:0;animation:hop 1s ease-in-out infinite alternate;transform-origin:50% 100%}
+.tale .duo svg:last-child{animation-delay:-1s}
+@keyframes hop{from{transform:rotate(-6deg)}to{transform:translateY(-10px) rotate(6deg)}}
 .tale small{font:400 17px/1.3 Andika,sans-serif}
 .letter .lit{outline:7px solid var(--red);outline-offset:-1px}
 #pad{height:min(66vh,560px,calc(100vh - 220px));max-width:100%;background:var(--card);border-radius:36px;box-shadow:0 8px 0 #d79d00;touch-action:none;cursor:pointer}
@@ -732,7 +738,7 @@ const win = () => {
   play('x-great', 'g-win');
 };
 
-/* ---------- alphabet lessons: eight units; each letter is met, then traced; then hear a word and tap its letter; match big and small; hear four short sentences ---------- */
+/* ---------- alphabet lessons: eight units; each letter is met, then traced; then hear a word and tap its letter; match big and small; hear a picture story ---------- */
 /* handwriting strokes in a 100 x 150 box: top line 10, middle 50, base 110; "|" parts the strokes, in writing order */
 const STROKES = {
   A: 'M50 10L18 110|M50 10L82 110|M29 75H71', B: 'M24 10V110|M24 10H46A24 24 0 0 1 46 58H24|M24 58H50A26 26 0 0 1 50 110H24', C: 'M80 28A36 50 0 1 0 80 92', D: 'M24 10V110|M24 10H38A42 50 0 0 1 38 110H24',
@@ -765,6 +771,15 @@ const meetLetter = async lead => {
   if (!live(run)) return; // a tap on the way stops the reading, the arrow still lights up
   all.forEach(x => x.classList.remove('lit'));
   $('pane').querySelector('.arrow')?.classList.add('ready'); if (!S.i) hint('#pane .arrow', run);
+};
+/* a clapping rhyme with the letter's words; its two pictures dance */
+const chant = async lead => {
+  const run = step(), l = S.ls[S.i], [a, b, who] = CHANTS[l];
+  $('pane').innerHTML = `<button class="tale rhyme" data-c="h-${l}" aria-label="Nghe lại bài vè"><span class="duo">${who.map(w => pic(w, '')).join('')}</span><b lang="en">${a}<br>${b}</b></button><button class="arrow" data-chanted="1" aria-label="Tiếp">${ARROW}</button>`;
+  await wait(200); if (!live(run)) return;
+  if (lead) await play(lead);
+  if (live(run)) await play('h-' + l);
+  if (live(run)) $('pane').querySelector('.arrow')?.classList.add('ready');
 };
 /* the finger follows a dot along each stroke; it may stray, and a lifted finger goes on from where it was */
 const trace = async (ch, lead) => {
@@ -837,18 +852,18 @@ const half = async b => {
   a.classList.add('ok'); b.classList.add('ok'); S.found++;
   const last = S.found === S.ls.length; if (last) S.busy = true;
   await play('l-' + l); if (!last || !live(run)) return;
-  S.part = 3; S.i = 0; tale('g-a5');
+  S.part = 3; S.i = 0; tale('g-a7');
 };
-/* four pictures, each with one sentence made of the lesson's words */
+/* six pictures tell a story with the lesson's words */
 const scene = t => `<svg viewBox="0 0 100 75" aria-hidden="true" style="background:${t[2]}">${t[3].map(([k, x, y, z, flip]) => `<g transform="translate(${flip ? x + z : x} ${y}) scale(${(flip ? -z : z) / 32} ${z / 32})">${PICS[k]}</g>`).join('')}</svg>`;
 const tale = async lead => {
-  const run = step(), n = uids.indexOf(S.unit), t = TALES[n][S.i], clip = `t-${n + 1}-${S.i + 1}`; S.busy = false;
-  $('pane').innerHTML = `<button class="tale" data-c="${clip}" aria-label="Nghe lại câu">${scene(t)}<b lang="en">${t[0]}</b><small>${t[1]}</small></button><button class="arrow" data-tale="1" aria-label="Tiếp">${ARROW}</button>`;
+  const run = step(), n = uids.indexOf(S.unit), t = TALES[n][1][S.i], clip = `t-${n + 1}-${S.i + 1}`; S.busy = false;
+  $('pane').innerHTML = `<button class="tale" data-c="${clip}" aria-label="Nghe lại câu">${scene(t)}${S.i ? '' : `<em>${TALES[n][0]}</em>`}<b lang="en">${t[0]}</b><small>${t[1]}</small></button><button class="arrow" data-tale="1" aria-label="Tiếp">${ARROW}</button>`;
   await wait(250); if (!live(run)) return;
   await play(...(lead ? [lead] : []), clip); if (live(run)) $('pane').querySelector('.arrow')?.classList.add('ready');
 };
 const nextTale = () => {
-  if (++S.i < TALES[uids.indexOf(S.unit)].length) return tale();
+  if (++S.i < TALES[uids.indexOf(S.unit)][1].length) return tale();
   memo.abc[S.unit] = Math.max(unitStars(S.unit), S.slips < 2 ? 3 : S.slips < 4 ? 2 : 1); keep(); win();
 };
 
@@ -900,7 +915,8 @@ $('stop').onclick = () => toMap();
 $('pane').onclick = e => {
   const b = e.target.closest('button'); if (!b || (S.busy && !b.dataset.home)) return; const d = b.dataset;
   if (d.c) { $('finger').hidden = true; if (S.unit && !S.part) { step(); $('pane').querySelector('.arrow')?.classList.add('ready'); $('pane').querySelectorAll('.lit').forEach(x => x.classList.remove('lit')); b.classList.add('lit'); } play(d.c); }
-  else if (d.trace) { stop(); trace(big(S.ls[S.i]), S.i ? '' : 'g-a2'); }
+  else if (d.trace) { stop(); chant(S.i ? '' : 'g-a6'); }
+  else if (d.chanted) { stop(); trace(big(S.ls[S.i]), S.i ? '' : 'g-a2'); }
   else if (d.traced) { stop(); step(); afterTrace(d.traced); }
   else if (d.tale) { stop(); nextTale(); }
   else if (d.abc) pickLetter(b);
